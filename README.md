@@ -122,11 +122,15 @@ A shareable picture of a character's build, stats and grade, with the character'
    - Just want to look around? **Load sample inventory** on the Dashboard fills the app with fake pieces.
 5. **Open the Optimizer**, pick a character and press **Optimize**.
 
-**Requirements:** Windows 10 or 11 with Microsoft Edge WebView2 (most PCs have it; the app links to Microsoft's download if not). Your data is kept in a `CZN-Optimizer-Data` folder next to the exe; keep the two together when you move them.
+**Requirements:** 64-bit Windows 10 or 11 with Microsoft Edge WebView2 (most PCs have it; the app links to Microsoft's download if not). The app is in English, and the download is about 45 MB. Your data is kept in a `CZN-Optimizer-Data` folder next to the exe (if that location cannot be written, the app falls back to its AppData folder, and Settings shows where). Keep the exe and the data folder together when you move them.
 
 **About the Windows warning.** The exe is not code-signed (signing certificates cost money every year), so Windows SmartScreen may say *"Windows protected your PC"*: click **More info → Run anyway**. Some antivirus programs are also wary of new, unsigned programs. That is one more reason to download only from this page and to [check the file](#check-your-download).
 
 **Versions.** Releases are named after the banner character of the game version they were made for, starting with **Release 1.0 Dahlia**. Later 1.0.x releases are bug fixes; new features raise the middle number. What changed is in the [changelog](docs/CHANGELOG.md), and the app shows it after an update.
+
+**Updating.** Close the app and make a full backup first (Import / Export). Then replace the exe with the new version **in the same folder** and keep your data folder. The first start of a new version shows what changed. Do not run two different versions against the same data folder at the same time.
+
+**Uninstalling.** There is no installer. Close the app, then delete the exe and its `CZN-Optimizer-Data` folder (and the `CZN-Optimizer-Snapshots` folder, if you used Sync). **If you used Sync from game, do this first:** use *Stop / repair routing* and the *Remove this app's certificate* button, so no certificate or routing entry stays on your PC. The [user guide](docs/USER_GUIDE.md) has the step-by-step removal.
 
 ## How the numbers work
 
