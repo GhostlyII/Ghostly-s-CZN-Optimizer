@@ -80,7 +80,7 @@ Pick a character and press **Optimize**. It finds the strongest build from the p
 ![Optimizer](docs/screenshots/optimizer.png)
 
 ### Relics
-Every relic in the game data, organized by **Chaos world** (with *General* pieces and a separate **Sortie** section) and marked *New to Chaos* for the newest world. Select up to four relics of one slot to compare them for one character: the estimate uses that character's own cards and shows damage, Shield, Heal, status effects and triggered effects, with an optional enemy level and a **Show the math** row.
+Every relic in the game data, organized by **Chaos world** (*General* pieces, which can drop in any world, show under every world; **Sortie** and **Joint Operation** have their own tabs) and marked *New to Chaos* for the newest world. **Suggested relics** pick one relic per slot for each character from the chosen world: damage dealers by the damage a relic adds on their own cards (always-on effects before conditional ones), supports by team value. Select up to four relics of one slot to compare them for one character: the estimate uses that character's own cards and shows damage, Shield, Heal, status effects and triggered effects, with an optional enemy level and a **Show the math** row.
 
 ![Relics](docs/screenshots/relics.png)
 
@@ -92,7 +92,7 @@ Your partner collection, every partner's passive and Ego skill, and a picker tha
 ![Partner picker](docs/screenshots/partner-gallery.png)
 
 ### Teams
-Recommended teams for the characters you own: per boss and enemy weakness for Chaos, or planned across bosses for **Full-Scale Offensive** and **The Great Rift**, from Sproot's and Prydwen's guides first, then teams built from roles.
+Recommended teams for the characters you own: per boss and enemy weakness for Chaos, or planned across bosses for **Full-Scale Offensive** and **The Great Rift**. The game's recommended boss teams come first, then credited community teams as alternatives, then teams built from roles.
 
 ![Teams](docs/screenshots/team-optimizer.png)
 
@@ -100,6 +100,7 @@ Recommended teams for the characters you own: per boss and enemy weakness for Ch
 A shareable picture of a character's build, stats and grade, with the character's art, the equipped pieces, their roll quality and the set bonuses.
 
 ### And more
+- **Keep upgrading?** an optional overlay on the game's Upgrade pop-up: the piece's grade, whether it is still worth upgrading, and the range each sub-stat line could roll next. It only reads the screen.
 - **First-run tutorial** that walks new players through the app (restart it any time from Quick Search or Settings).
 - **Quick Search** (`Ctrl+K`) for any page, character, action or setting; rebindable keyboard shortcuts.
 - **Undo / Redo** for inventory and equipment changes, automatic daily backups, full backups and restore.
@@ -134,16 +135,16 @@ A shareable picture of a character's build, stats and grade, with the character'
 
 ## How the numbers work
 
-- **Where data comes from.** The game's own files first (characters, cards, relics, Potential, sets, formulas), then Prydwen and Sproot's sheet for build and team recommendations, credited with links. **Game data** in the app shows each value's source and confidence.
+- **Where data comes from.** The game's own files first (characters, cards, relics, Potential, sets, formulas, recommended builds and boss teams). Community guides are optional links and alternative teams, credited with links and off by default. **Game data** in the app shows each value's source and confidence.
 - **Stats.** The app uses the game's stat formula, checked against the in-game Stats tab, and shows three layers: the **Game screen** (what the character screen shows), **Before combat** (plus the Save Data relics) and **In combat** (plus partner % passives and your manual bonuses).
-- **Scores.** DPS and offensive builds are scored by the character's kit damage (a typical mix of direct, Extra Attack and DoT damage); Support builds by the guides' stat priorities. You can change the basis and the weights.
+- **Builds and scores.** A character's Recommended build is the game's own recommendation (sets, main stats, useful sub-stats); the app's damage, Shield and Heal math decides what each stat is worth. DPS and offensive builds are scored by the character's kit damage (a typical mix of direct, Extra Attack and DoT damage); Support builds by the build's stat priorities. Characters with more than one real way to play have a **Play style**. You can change the basis and the weights.
 - **Grades.** Every piece is graded for the character, and a build's rank compares it with that character's standard recommended build.
 - **Stat goals (A and S).** Each character's goals come from the game's Potential 7 numbers and are checked **before combat**. Missing the threshold holds the grade below A; missing the upper limit holds it below S. Upper limits only rank builds: the Optimizer still looks for the most damage.
 - **Proven results.** When a search finishes, the app says whether the result is **proven optimal** for your settings or the best found within a time or candidate limit.
 
 ## Optional in-game helpers
 
-*Game Reader* (reads fragments from the screen), *Character & Equipment Checker*, *Equip for me* and *Sync from game*. Each one stays off until you agree to its risk warning once, and Settings lets you withdraw that.
+*Game Reader* (reads fragments from the screen and includes the *Checker* tab), *Equip for me*, *Mark in game*, *Keep upgrading?* (reads the Upgrade pop-up) and *Sync from game*. Each one stays off until you agree to its risk warning once, and Settings lets you withdraw that.
 
 > [!WARNING]
 > The helpers read or interact with the game, and **STOVE's Terms of Service and Operational Policy prohibit programs it has not authorized.** Using them is your own risk. Read the [disclaimer](DISCLAIMER.md) and [SECURITY.md](docs/SECURITY.md). The inventory, optimizer, relics, teams and file import work without any of them and never touch the game.
@@ -152,7 +153,7 @@ A shareable picture of a character's build, stats and grade, with the character'
 
 - **No telemetry, no account, no server.** Optimization and OCR run on your PC. See [PRIVACY.md](PRIVACY.md).
 - **Your data** lives in `CZN-Optimizer-Data` next to the exe (with an AppData fallback) and never leaves your PC unless you export it. Account files, backups, sync snapshots and screenshots can contain your game account and region identifiers: treat them as private.
-- **Internet use** happens only when you ask: external links open in your browser, and installing the optional sync component downloads pinned files from python.org and PyPI.
+- **Internet use:** a once-a-day check for a newer version of the app (you can turn it off in Settings). Everything else happens only when you ask: external links open in your browser, and installing the optional sync component downloads pinned files from python.org and PyPI.
 - **Backups:** automatic daily backups when your data changed, plus full backups you can keep somewhere else.
 
 ## Limitations
@@ -172,7 +173,7 @@ The app is a careful model of the game, not a combat simulator. The full list is
 
 **Is it really free?** Yes. No paid features, no accounts, no subscriptions. Donations are optional and unlock nothing.
 
-**Does it need the internet?** Not to optimize, grade, compare or import. Only things you ask for use it (links, installing the sync component).
+**Does it need the internet?** Not to optimize, grade, compare or import. Only things you ask for use it (links, installing the sync component), plus a once-a-day check for a newer version of the app that you can turn off in Settings.
 
 **Will it get me banned?** The inventory, optimizer and file import never touch the game. The optional helpers are against STOVE's terms; they are off until you accept the risk, and you can leave them off.
 

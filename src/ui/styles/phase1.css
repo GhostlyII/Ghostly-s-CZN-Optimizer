@@ -1,0 +1,368 @@
+/* Phase 1 page improvements (Dashboard, Characters list, Fragment Analysis; 2026-11-23). Kept in its own file so other pages' work merges cleanly. */
+
+/* ---------------------------------------------------------------- Dashboard */
+.dash-widgets {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.dash-halves {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.dash-halves > .dash-half:only-child {
+  grid-column: 1 / -1;
+}
+.dash-widgets .dash-full > .card,
+.dash-widgets .dash-half > .card {
+  margin-top: 0 !important;
+}
+.dash-widgets .grid.cols-3 {
+  margin: 0 !important;
+}
+.dash-tile-value {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 4px 0;
+}
+.dash-tile-change {
+  margin-top: 6px;
+  min-height: 20px;
+  display: flex;
+  align-items: center;
+}
+.dash-delta {
+  font-weight: 650;
+}
+.dash-delta.up {
+  color: var(--success);
+}
+.dash-delta.down {
+  color: var(--danger);
+}
+.dash-trend {
+  color: var(--accent);
+  flex: none;
+}
+.top-build-next {
+  margin-top: 2px;
+  opacity: 0.92;
+}
+.dash-relic-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.dash-relic-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.dash-relic-slots,
+.dash-relic-row .relic-strip-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px !important;
+}
+.dash-relic-slots {
+  font-weight: 650;
+}
+.dash-grade {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  min-width: 74px;
+}
+.dash-grade-bar {
+  display: block;
+  width: 74px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.dash-grade-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.dash-layout-row {
+  gap: 6px;
+  padding: 3px 0;
+}
+@media (max-width: 1100px) {
+  .dash-halves {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------------- Characters */
+.chip-count {
+  font-size: 11px;
+  color: var(--muted);
+  margin-left: 2px;
+}
+.preset-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 4px 0 0;
+}
+.preset-chip button {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.preset-apply {
+  padding: 3px 4px 3px 8px;
+}
+.preset-del {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.6;
+}
+.preset-del:hover {
+  opacity: 1;
+}
+
+/* CH3: a wider priority list; CH2: aligned grade column and a legend. */
+.char-list-view {
+  grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+}
+@media (max-width: 1200px) {
+  .char-list-view {
+    grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
+  }
+}
+.char-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 2px;
+}
+.char-legend svg {
+  vertical-align: middle;
+}
+.char-row-name {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.char-row-check {
+  position: relative;
+  flex: none;
+  margin: 0;
+  cursor: pointer;
+}
+.char-row-rank {
+  position: relative;
+  flex: none;
+  width: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  line-height: 1.1;
+}
+.char-list-view.dense .char-row {
+  height: 36px;
+}
+.char-list-view.dense .char-row-text .small {
+  display: none;
+}
+.char-list-view.dense .char-row-partner {
+  display: none;
+}
+.char-list-view.dense .char-list {
+  gap: 3px;
+}
+.char-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+}
+/* CH5: the picture options float below the toolbar. */
+.char-list-toolbar {
+  position: relative;
+}
+.char-popover {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  z-index: 20;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow);
+}
+/* CH7: the showcase scrolls on its own, so a tall picture (with the partner block) is not cut off. */
+.char-list-showcase {
+  max-height: calc(100vh - 230px);
+  overflow-y: auto;
+  align-items: flex-start;
+}
+.char-list-image {
+  max-height: none !important;
+  height: auto;
+}
+.partner-summary {
+  padding: 4px 2px;
+  line-height: 1.35;
+}
+.partner-summary-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* CH8: goal bars. */
+.goal-bars {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.goal-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.goal-bar-track {
+  display: inline-block;
+  width: 70px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.goal-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--success);
+}
+.goal-bar.short .goal-bar-fill {
+  background: var(--danger);
+}
+.goal-bar.short .goal-bar-num {
+  color: var(--danger);
+}
+.goal-bar.short-optional .goal-bar-fill {
+  background: var(--warning);
+}
+.goal-bar.short-optional .goal-bar-num {
+  color: var(--warning-text, var(--warning));
+}
+.level-warn {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--warning-soft);
+}
+
+/* ---------------------------------------------------------------- Fragment Analysis */
+.as-fresh {
+  min-width: 0;
+}
+.as-filters .select {
+  max-width: 220px;
+}
+.as-group-head td {
+  background: var(--surface-2);
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+tr.as-focus > td {
+  background: var(--accent-soft);
+}
+.reason-chip {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.reason-more {
+  padding: 0 6px;
+  height: 20px;
+  font-size: 11.5px;
+}
+.best-for {
+  min-width: 190px;
+}
+.potential-bar {
+  position: relative;
+  display: block;
+  width: 110px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.potential-bar > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+}
+.potential-best {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.potential-avg {
+  background: color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.potential-now {
+  background: var(--accent);
+}
+
+/* Suggested relics card (5.0.119): as tall as the Characters card beside it; the list scrolls inside, "Show more" sits at the bottom. */
+.dash-halves { align-items: stretch; }
+.dash-half[data-widget='relics']:not(:only-child) { position: relative; min-height: 260px; }
+.dash-half[data-widget='relics']:not(:only-child) > .dash-relics-card { position: absolute; inset: 0; }
+.dash-relics-card { display: flex; flex-direction: column; min-height: 0; }
+.dash-relics-list { flex: 1; min-height: 0; overflow-y: auto; padding-right: 4px; }
+.dash-relics-more { padding-top: 8px; border-top: 1px solid var(--border); margin-top: 8px; }
+@media (max-width: 1100px) {
+  .dash-half[data-widget='relics']:not(:only-child) { position: static; min-height: 0; }
+  .dash-half[data-widget='relics']:not(:only-child) > .dash-relics-card { position: static; }
+  .dash-relics-list { max-height: 360px; flex: none; }
+}
+
+/* Fragment Analysis: the characters a piece suits, in a small grid under the best-for chip (2026-11-27). */
+.best-for-more { padding: 0 4px; font-size: inherit; text-decoration: underline dotted; }
+.best-for-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 6px; margin-top: 6px; padding: 6px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); }
+.best-for-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.best-for-cell .ellipsis { max-width: 100%; }
+.best-for-grid.best-for-pop { position: fixed; z-index: 50; width: 320px; max-height: 300px; overflow: auto; margin: 0; background: var(--surface); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
+
+/* Do next (the owner 2026-12-11, checklist 539): fills the height of the column beside it; tiles wrap by width and each row stretches to fill it (no empty slot), rows share the height, quick buttons sit at the bottom. */
+.dash-next-card .card-head h2 {
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: 8px;
+}
+.dash-half > .dash-next-card { height: 100%; display: flex; flex-direction: column; }
+.dash-next-tiles { display: flex !important; flex-wrap: wrap; flex: 1; align-content: stretch; }
+.dash-next-tiles > .btn { flex: 1 1 210px; height: auto !important; align-items: flex-start; }
+.dash-next-quick { margin-top: auto !important; padding-top: 10px; }
+@media (max-width: 1100px) { .dash-half > .dash-next-card { height: auto; } }
+
+/* Characters, List view (2026-12-12): the priority list is exactly as tall as the showcase panel beside it and scrolls inside, at any window size.
+   contain: size makes the list column ignore its own content height, so the row height comes from the showcase only. */
+.char-list-view.clv-stretch { align-items: stretch; min-height: 360px; }
+.char-list-view.clv-stretch > .char-list-col { min-height: 0; contain: size; overflow: hidden; }
+.char-list-view.clv-stretch .char-list { flex: 1 1 0; min-height: 0; max-height: none; overflow-y: auto; }

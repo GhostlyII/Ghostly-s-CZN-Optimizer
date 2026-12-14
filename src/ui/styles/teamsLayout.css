@@ -1,0 +1,53 @@
+/* Teams layout (2026-12-03, the owner reversed the full-width call): normal .page width, filters on top in two stacks, results below. */
+.tl-page { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.tl-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.tl-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.tl-col > p { margin: 0; }
+.tl-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.tl-main .team-weakness-group { display: grid; gap: 10px; min-width: 0; }
+.tl-main .team-weakness-groups, .tl-main .ct-rows, .tl-main .team-results-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(360px, 30%)), 1fr));
+  align-items: start;
+  gap: 10px;
+}
+.tl-main .ct-rows { padding: 10px; }
+.tl-main .ct-row {
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.tl-main .ct-members { flex-wrap: nowrap; gap: 4px; }
+.tl-main .ct-member { flex: 1; min-width: 0; }
+.tl-main .ct-actions { grid-area: 3 / 2; justify-self: start; }
+.tl-main .team-results { overflow-x: auto; }
+.tl-main .team-results > .empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 6px 0;
+  text-align: left;
+}
+.tl-main .team-results > .empty :is(h3, p) { margin: 0; max-width: none; }
+@media (max-width: 1099px) { .tl-top { grid-template-columns: minmax(0, 1fr); } }
+
+/* Boss strip: one row of boss cards with arrows, like the character strip. */
+.boss-picker { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.boss-picker-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
+.boss-picker-row .boss-find { flex: 1 1 220px; min-width: 0; }
+.boss-picker-row .boss-world { flex: 0 1 240px; min-width: 0; }
+.boss-strip { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.boss-strip-arrow { flex: none; }
+.boss-strip-scroll { position: relative; display: flex; gap: 8px; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: thin; padding: 2px; }
+.boss-strip-scroll > .boss-card { flex: 0 0 232px; }
+.boss-strip-scroll > .boss-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.boss-strip-empty { margin: 0; padding: 18px 8px; }
+
+/* Planner boss card: bonuses stay visible, the tips fold after about 3 lines. */
+.tl-fold { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tl-fold-body { font-size: 13px; line-height: 1.5; min-width: 0; }
+.tl-fold-body.folded { max-height: 4.5em; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
+.tl-fold-toggle { align-self: flex-start; }

@@ -1,0 +1,11 @@
+{
+  "build": {
+    "devUrl": "http://localhost:5180",
+    "beforeDevCommand": "npx vite --port 5180 --strictPort"
+  },
+  "app": {
+    "security": {
+      "csp": null
+    }
+  }
+}

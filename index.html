@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <script>
+      if (location.search.indexOf('overlayLines=1') >= 0) document.documentElement.classList.add('overlay-lines-window');
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ghostly’s CZN Optimizer</title>
+    <style>
+      /* Start-up screen: painted with the first frame, before any script loads, and kept by the app while
+         it loads your data, so the window never opens blank. public/boot.js drives the bar and the
+         terminal lines. --boot-accent is the terminal colour (green, or your accent colour). */
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #07090c;
+      }
+      #boot {
+        --boot-accent: #39ff88;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background: radial-gradient(ellipse at 50% 35%, #10161a 0%, #07090c 70%);
+        color: #e7eaf1;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        user-select: none;
+        transition: opacity 0.25s ease;
+      }
+      /* The next-roll lines window (?overlayLines=1) is transparent over the game: no start-up screen there. */
+      html.overlay-lines-window,
+      html.overlay-lines-window body {
+        background: transparent;
+      }
+      html.overlay-lines-window #boot {
+        display: none;
+      }
+      #boot.boot-out {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .boot-logo {
+        width: 76px;
+        height: 76px;
+        animation: boot-spin 2.4s cubic-bezier(0.6, 0.1, 0.4, 0.9) infinite;
+        filter: drop-shadow(0 0 14px color-mix(in srgb, var(--boot-accent) 45%, transparent));
+      }
+      .boot-title {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+      .boot-progress {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 420px;
+      }
+      .boot-bar {
+        flex: 1;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+      .boot-bar i {
+        display: block;
+        width: 0;
+        height: 100%;
+        border-radius: 3px;
+        background: var(--boot-accent);
+        box-shadow: 0 0 10px var(--boot-accent);
+      }
+      .boot-pct {
+        width: 44px;
+        text-align: right;
+        font: 700 13px 'Cascadia Mono', Consolas, monospace;
+        color: var(--boot-accent);
+      }
+      .boot-term {
+        position: relative;
+        width: 420px;
+        height: 148px;
+        padding: 12px 14px;
+        box-sizing: border-box;
+        overflow: hidden;
+        border-radius: 8px;
+        border: 1px solid color-mix(in srgb, var(--boot-accent) 35%, transparent);
+        background: color-mix(in srgb, var(--boot-accent) 5%, #020403);
+        box-shadow: 0 0 24px color-mix(in srgb, var(--boot-accent) 14%, transparent), inset 0 0 30px rgba(0, 0, 0, 0.8);
+        font: 700 12.5px/1.55 'Cascadia Mono', Consolas, 'Courier New', monospace;
+        color: var(--boot-accent);
+        text-shadow: 0 0 6px color-mix(in srgb, var(--boot-accent) 60%, transparent);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      /* Faint scanlines, like an old terminal screen. */
+      .boot-term::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px);
+        pointer-events: none;
+      }
+      .boot-term div {
+        white-space: pre;
+        overflow: hidden;
+        text-overflow: clip;
+      }
+      .boot-cursor {
+        display: inline-block;
+        width: 8px;
+        height: 13px;
+        margin-left: 2px;
+        vertical-align: -2px;
+        background: var(--boot-accent);
+        animation: boot-blink 0.9s steps(1) infinite;
+      }
+      @keyframes boot-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes boot-blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot, #boot * { animation: none !important; transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Start-up screen (public/boot.js); stays above the app until it is ready. -->
+    <div id="boot" role="status" aria-live="polite">
+      <svg class="boot-logo" viewBox="0 0 32 32" aria-hidden="true">
+        <g id="boot-segs"></g>
+        <circle cx="16" cy="16" r="4.2" fill="#e7eaf1" />
+      </svg>
+      <div class="boot-title">Ghostly’s CZN Optimizer</div>
+      <div class="boot-progress">
+        <div class="boot-bar"><i id="boot-fill"></i></div>
+        <span class="boot-pct" id="boot-pct">0%</span>
+      </div>
+      <div class="boot-term" id="boot-term"></div>
+      <span id="boot-label" hidden>Starting…</span>
+    </div>
+    <div id="root"></div>
+    <script src="/boot.js"></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

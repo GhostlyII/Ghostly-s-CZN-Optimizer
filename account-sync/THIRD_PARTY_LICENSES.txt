@@ -1,0 +1,64 @@
+Account capture protocol/state references:
+https://github.com/sostenesfreitas/hub-czn (3675716a51ebbb451aaa4ac32edae79ef2142463)
+https://github.com/Ikkoru/Vribbels-CZN-Optimizer (8b3f1ffe99ac29707601b57fe8575d712a4628ba)
+
+MIT License
+Copyright (c) 2025 Vorbroker
+Copyright (c) 2026 Ikkoru
+Optional mitmproxy 12.3.1 engine:
+Copyright (c) 2013, Aldo Cortesi. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The optional mitmproxy engine is distributed by the Mitmproxy Project under
+the MIT license above. Since 2026-10-24 this app installs it unmodified from
+PyPI (mitmproxy 12.3.1 and its dependencies, each under its own license, kept
+in its .dist-info folder), run by the Windows embeddable Python 3.14.8 from
+python.org (Python Software Foundation License). The packages mitmproxy-windows
+and pydivert (which carry the WinDivert driver) are not installed; two small
+stand-ins written for this app take their place and refuse local/transparent
+capture, which this app does not use. Every download is SHA-256 checked
+against account-sync/engine-files/engine-manifest.json.
+Upstream license: https://github.com/mitmproxy/mitmproxy/blob/v12.3.1/LICENSE
+Python license: https://docs.python.org/3.14/license.html
+No shared certificate or key is included in this application.
+
+
+mitmproxy_rs 0.12.15 (published wheel omits a separate license file)
+Upstream license: https://raw.githubusercontent.com/mitmproxy/mitmproxy_rs/v0.12.15/LICENSE
+
+Copyright (c) 2022, Fabio Valentini and Maximilian Hils
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

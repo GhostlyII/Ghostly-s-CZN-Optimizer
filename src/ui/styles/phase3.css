@@ -1,0 +1,121 @@
+/* Phase 3: Teams page boss picker, boss panel and roster badges. Kept apart from app.css (merge-friendly). */
+.boss-card { display: flex; gap: 10px; align-items: center; text-align: left; padding: 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-2); color: inherit; cursor: pointer; min-width: 0; }
+.boss-card:hover { border-color: var(--accent); }
+.boss-card.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.boss-face { flex: 0 0 52px; width: 52px; height: 52px; border-radius: 12px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.06); }
+.boss-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.boss-face-fallback { font-weight: 700; opacity: 0.6; }
+.boss-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.boss-name { font-weight: 600; }
+.boss-weak { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.boss-live { color: var(--accent); }
+.boss-panel-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.boss-panel-head .boss-face { flex-basis: 64px; width: 64px; height: 64px; }
+.boss-notes { display: grid; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.boss-notes li { padding: 8px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); }
+.boss-note-title { font-weight: 600; display: block; }
+.boss-saved { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.boss-saved-team { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--border); }
+.boss-saved-team.stale { opacity: 0.7; }
+.team-why { display: block; margin-top: 4px; }
+.roster-badge { position: absolute; right: 2px; top: 2px; padding: 0 4px; border-radius: 6px; font-size: 10px; line-height: 14px; font-weight: 700; background: rgba(0, 0, 0, 0.7); color: #fff; }
+.roster-cell { position: relative; }
+
+/* Teams by game mode: Full-Scale Offensive and The Great Rift planners (2026-11-22) */
+.plan-columns { display: grid; gap: 12px; min-width: min-content; }
+.plan-column { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.plan-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; min-width: 0; }
+.plan-head > .stack { flex: 1 1 120px; }
+.plan-slots { display: grid; gap: 8px; }
+.plan-counter { font-size: 15px; padding: 2px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); }
+.plan-roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; }
+.plan-roster-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: inherit; cursor: grab; min-width: 0; }
+.plan-roster-cell:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface-2); }
+.plan-roster-cell.used { opacity: 0.35; cursor: not-allowed; filter: grayscale(0.8); }
+.plan-roster-cell .ellipsis { max-width: 100%; }
+.rift-rules-list { margin: 0; padding-left: 18px; display: grid; gap: 2px; }
+.bad-text { color: var(--danger); }
+
+.team-cues { display: flex; flex-wrap: wrap; gap: 4px; }
+.cue { font-size: 11px; line-height: 16px; padding: 0 7px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.cue.ok { border-color: var(--success); color: var(--success); }
+.cue.miss { border-color: var(--warning); color: var(--warning); }
+
+/* Planner (Full-Scale Offensive, The Great Rift), 5.0.119: bigger pictures and text, every slot the same rows, no relics. */
+.plan-member-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.plan-member-title { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.plan-member-name { font-size: 15px; min-width: 0; overflow-wrap: anywhere; }
+.plan-roles { display: flex; flex-wrap: wrap; gap: 4px; }
+.plan-roles .badge { font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+.plan-roster { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+.plan-roster-cell { padding: 8px 4px; }
+.plan-game-teams { font-size: 14px; }
+.plan-game-team { padding: 6px 0; }
+.plan-game-team-names { font-size: 14px; color: var(--muted); }
+
+/* 'Open in Teams': the character glows in the roster (2026-11-27). */
+.roster-grid .roster-cell.roster-focus { outline: 3px solid var(--accent); outline-offset: 1px; box-shadow: 0 0 18px 4px var(--accent); border-radius: 10px; background: var(--accent-soft); }
+.team-member.team-member-focus { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; box-shadow: 0 0 14px var(--accent); }
+
+/* Open in Teams: one heading per attribute, then an even row of three equal-height cards (5.0.124). */
+.team-attr-group { margin-bottom: 14px; }
+.team-attr-title { margin-bottom: 6px; }
+.team-attr-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+.team-attr-row > .team-pick { height: 100%; box-sizing: border-box; }
+.team-attr-row .team-members { flex: 1 1 auto; }
+@media (max-width: 1100px) { .team-attr-row { grid-template-columns: 1fr; } }
+
+/* Open in Teams, ranked rows (5.0.125): a character header, collapsible attribute sections, one full-width row per team. */
+.ct-view { display: flex; flex-direction: column; gap: 12px; }
+.ct-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
+.ct-face, .ct-member-face { position: relative; flex: none; display: inline-block; }
+.ct-face-attr, .ct-member-attr { position: absolute; left: -4px; bottom: -4px; }
+.ct-name { font-size: 18px; }
+.ct-jump { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+.ct-section { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; scroll-margin-top: 70px; }
+.ct-section-head { width: 100%; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--surface-2); border: 0; color: inherit; cursor: pointer; text-align: left; font: inherit; }
+.ct-rows { list-style: none; margin: 0; padding: 0; }
+.ct-row { display: grid; grid-template-columns: 28px max-content minmax(0, 1fr); align-items: center; gap: 14px; padding: 10px 12px; border-top: 1px solid var(--border); }
+.ct-rank { font-size: 18px; font-weight: 800; color: var(--muted); text-align: center; }
+.ct-members { display: flex; gap: 10px; }
+.ct-member { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 92px; padding: 6px 4px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: inherit; cursor: pointer; }
+.ct-member:hover { border-color: var(--border-strong); background: var(--surface-2); }
+.ct-member.focus { border-color: var(--accent); box-shadow: 0 0 10px var(--accent); background: var(--accent-soft); }
+/* Names and role text may wrap so the third member is never clipped; roles are 12 px (was 10). */
+.ct-member { flex: none; }
+.ct-member-name { max-width: 100%; font-weight: 600; font-size: 12px; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; text-align: center; }
+.ct-member-roles { max-width: 100%; font-size: 12px; line-height: 1.25; color: var(--muted); text-align: center; white-space: normal; overflow-wrap: anywhere; }
+.ct-members { grid-column: 2; grid-row: 1; }
+.ct-actions { grid-column: 3; grid-row: 1; justify-self: end; width: min(100%, 340px); min-width: 0; }
+.ct-actions .team-copy-select { width: 100%; }
+.ct-info { grid-column: 2 / -1; grid-row: 2; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+@media (max-width: 900px) {
+  .ct-row { grid-template-columns: 28px minmax(0, 1fr); }
+  .ct-members { grid-column: 2; flex-wrap: wrap; }
+  .ct-info { grid-column: 2; grid-row: 2; }
+  .ct-actions { grid-column: 2; grid-row: 3; justify-self: start; }
+}
+
+/* Unit slot cards (Great Rift, Full-Scale Offensive): filled and empty share one shape; see-through under .glass, no backdrop-filter. */
+.plan-slot { display: flex; align-items: center; gap: 6px; min-height: 84px; padding: 6px 8px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface-2); cursor: pointer; transition: border-color 120ms, background 120ms; min-width: 0; }
+.plan-slot.empty { border-style: dashed; }
+.plan-slot:hover { border-color: var(--accent); }
+.plan-slot.on { border-color: var(--accent); border-style: solid; background: var(--accent-soft); }
+.glass .plan-slot { background: color-mix(in srgb, var(--surface-2) var(--panel-opacity, 88%), transparent); }
+.glass .plan-slot.on { background: linear-gradient(0deg, var(--accent-soft), var(--accent-soft)), color-mix(in srgb, var(--surface-2) var(--panel-opacity, 88%), transparent); }
+.plan-slot-main { flex: 1 1 auto; min-width: 0; align-self: stretch; display: flex; align-items: center; gap: 10px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 8px; }
+.plan-slot-empty { justify-content: center; gap: 6px; color: var(--muted); text-align: center; }
+.plan-slot-ctl { flex: 0 0 auto; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+.plan-slot-ctl .btn { opacity: 0.55; }
+.plan-slot:hover .plan-slot-ctl .btn, .plan-slot:focus-within .plan-slot-ctl .btn, .plan-slot-ctl .btn.on, .plan-slot-ctl .btn:focus-visible { opacity: 1; }
+.plan-slot-main:focus-visible, .plan-slot-ctl .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* The "+" and "Add character" share one centre line (the owner 2026-12-13 render check). */
+.plan-slot-empty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.plan-slot-empty svg {
+  flex: none;
+}

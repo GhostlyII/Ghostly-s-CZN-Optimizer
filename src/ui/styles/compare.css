@@ -1,0 +1,32 @@
+.compare-piece-unchanged > .frag {
+  opacity: 0.75;
+}
+.compare-piece-unchanged:focus-within > .frag,
+.compare-piece-unchanged:hover > .frag {
+  opacity: 1;
+}
+.compare-stat-gain {
+  color: var(--r-text-uncommon);
+}
+.compare-stat-loss {
+  color: var(--danger);
+}
+:is([data-theme='eye-saver'], [data-theme='high-contrast']) .compare-stat-loss {
+  color: #b02323;
+}
+.compare-stat-neutral {
+  color: var(--text-2-safe);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.compare-legend { margin: 0; }

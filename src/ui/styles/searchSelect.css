@@ -1,0 +1,20 @@
+/* SearchSelect (round beta 3): type-to-filter single select. */
+.ss-root { position: relative; display: inline-block; min-width: 0; max-width: 100%; }
+.ss-root.block { display: block; width: 100%; }
+.ss-root .ss-input { width: 100%; min-width: 120px; text-overflow: ellipsis; }
+.ss-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: none; border: 0; padding: 2px; cursor: pointer; color: var(--muted); display: inline-flex; }
+.ss-clear:hover { color: var(--text); }
+.ss-list { position: fixed; z-index: 5000; width: max-content; max-width: min(420px, 90vw); overflow-y: auto; margin: 0; padding: 4px; list-style: none; background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); }
+.ss-groupbox { list-style: none; }
+.ss-groupitems { list-style: none; margin: 0; padding: 0; }
+.ss-group { padding: 6px 8px 2px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.ss-option { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 6px; cursor: pointer; }
+.ss-option.active { background: var(--surface-3); }
+.ss-option.chosen .ss-label { font-weight: 600; color: var(--accent-2); }
+.ss-icon { display: inline-flex; flex: none; }
+.ss-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ss-hint { flex: none; font-size: 11px; color: var(--muted); }
+.ss-empty { padding: 8px; color: var(--muted); font-size: 12px; }
+.ss-root.has-chevron .ss-input { padding-right: 22px; }
+.ss-chevron { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--muted); }
+.ss-root.grow { flex: 1 1 0; min-width: 0; }

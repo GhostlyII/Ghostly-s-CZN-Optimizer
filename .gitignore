@@ -1,0 +1,56 @@
+# Dependencies (restored with `npm ci`)
+node_modules/
+
+# Build output (recreated by `npm run build` / `npm run dist`)
+dist/
+dist-electron/
+release/
+release-tauri/
+
+# Tool caches and logs
+.vite/
+coverage/
+*.log
+*.tsbuildinfo
+
+# Personal data never belongs in the app repository
+*.hubczn.json
+memory_fragments_*.json
+__pycache__/
+
+# Isolated Tauri feasibility build output
+src-tauri/target/
+src-tauri/gen/
+spike-artifacts/
+public/core/
+public/ocr/
+public/tesseract/
+# Rust build output (Tauri spike scanner crate)
+src-scan/capture/target/
+public/licenses/
+
+# Never commit a user's data, synced snapshots, certificates or keys (anywhere in the tree)
+CZN-Optimizer-Data/
+CZNO-Optimizer-Data/
+CZN-Optimizer-Snapshots/
+*.pem
+*.p12
+*.cer
+*.key
+account.json
+account.prev.json
+
+# Pictures being written by the art import (renamed when done)
+*.tmp
+# Local research scratch (5.0.127)
+my-data/char-research/
+
+# Updater signing: private keys never belong here (only the two public key files below are tracked)
+*.key
+*.key.pub
+!src-tauri/updater-public.key
+!src-tauri/tests/fixtures/TEST-public.key
+
+# Local runtime files
+account-sync/*.flag
+account-sync/r*/

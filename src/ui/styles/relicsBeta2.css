@@ -1,0 +1,141 @@
+/* Relics round beta 2 (Lane A): Save Data relic buttons, Suggested tab. */
+.savedata-relic-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 2px 4px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.savedata-relic-btn:hover,
+.savedata-relic-btn:focus-visible {
+  border-color: var(--border, rgba(128, 128, 128, 0.4));
+  background: rgba(128, 128, 128, 0.1);
+}
+.savedata-relic-btn .savedata-change {
+  margin-left: auto;
+  opacity: 0;
+  color: var(--accent, inherit);
+}
+.savedata-relic-btn:hover .savedata-change,
+.savedata-relic-btn:focus-visible .savedata-change {
+  opacity: 1;
+}
+.card.relic-suggested-list {
+  max-inline-size: 1250px;
+  padding: 0;
+}
+.relic-suggested-head,
+.relic-suggested-row {
+  display: grid;
+  grid-template-columns: clamp(92px, 15%, 190px) repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 12px;
+  padding: 7px 14px;
+}
+.relic-suggested-head {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--surface-2);
+  padding-block: 9px;
+  font-weight: 650;
+}
+.relic-suggested-row {
+  border-block-start: 1px solid var(--border);
+}
+.relic-suggested-row:last-child {
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.relic-suggested-row:hover,
+.relic-suggested-row:focus-within {
+  background: color-mix(in srgb, var(--surface-3) 70%, transparent);
+}
+.relic-suggested-who b {
+  font-weight: 750;
+}
+.relic-suggested-row .relic-strip-item {
+  scroll-margin-block-start: 44px;
+}
+.relic-strip-frame {
+  border: 1px solid color-mix(in srgb, var(--r, var(--border-strong)) 55%, var(--border));
+}
+.relic-strip-frame.rarity-legend { --r: var(--legendary); }
+.relic-strip-frame.rarity-unique { --r: var(--mythic); }
+.relic-suggested-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.relic-suggested-row .relic-strip {
+  display: grid;
+  grid-column: 2 / -1;
+  grid-template-columns: subgrid;
+  min-width: 0;
+}
+.relic-strip-columns .relic-strip-item {
+  min-width: 0;
+  justify-content: flex-start;
+  text-align: left;
+}
+.relic-strip-columns .relic-strip-name,
+.relic-strip-columns .relic-strip-item > .badge {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.relic-strip-columns .relic-strip-item > .badge {
+  max-width: 40%;
+}
+.relic-strip-columns .relic-strip-item:focus-visible .relic-strip-name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Relics -> Suggested search: the relic that matched the search is ringed in each character's row. */
+.relic-strip-item.relic-strip-hit {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+/* Suggested tab centred like Inventory (the owner 2026-12-13): controls, search and table share one centred 1250 px column. */
+.relic-suggested-bar,
+.card.relic-suggested-list {
+  max-inline-size: 1250px;
+  margin-inline: auto;
+}
+.relic-suggested-search {
+  display: flex !important;
+  max-inline-size: 1250px;
+  margin-inline: auto;
+}
+/* Dashboard Suggested relics: Weapon / Armor / Accessory stay on top while the list scrolls (the owner 2026-12-13). */
+.dash-relics-list > .dash-relic-slots {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding-block: 4px;
+  background: var(--surface);
+  box-shadow: 0 1px 0 var(--border);
+}
+.glass .dash-relics-list > .dash-relic-slots {
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+}
+/* Sticky header corners (the owner 2026-12-13): rows showed through the header's rounded corners while it was stuck. The header is
+   square and the panel clips its own rounded corners (overflow: clip keeps position: sticky working, hidden would not). */
+.card.relic-suggested-list {
+  overflow: clip;
+}
+.relic-suggested-head {
+  border-radius: 0;
+}

@@ -1,0 +1,311 @@
+/* Phase 2 page improvements: Partners (PT), Inventory (IN), Optimizer character picker (OP). */
+
+/* ---- Partners ---- */
+.p2-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+}
+.p2-summary b {
+  font-size: 15px;
+}
+.p2-passive {
+  max-width: 420px;
+}
+.p2-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.p2-num {
+  color: var(--accent);
+  font-weight: 700;
+}
+.p2-more {
+  padding: 0 4px;
+  min-height: 0;
+  height: 18px;
+  font-size: 11px;
+}
+.p2-th-btn {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+.p2-th-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.p2-name {
+  all: unset;
+  cursor: pointer;
+  color: var(--text);
+}
+.p2-name:hover b,
+.p2-name:focus-visible b {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.p2-prog {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.p2-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.p2-stepper > span {
+  min-width: 42px;
+  text-align: center;
+}
+.p2-stepper .btn.icon {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+}
+.tbl tr.p2-nested td:first-child {
+  padding-left: 34px;
+}
+.tbl tr.p2-nested td {
+  background: var(--surface-2);
+}
+.p2-sticky th {
+  top: 0;
+}
+.p2-pgrid {
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+}
+.p2-ptile {
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--text);
+  font: inherit;
+  max-width: 100%;
+}
+.p2-ptile:hover,
+.p2-ptile:focus-visible {
+  border-color: var(--accent);
+}
+.p2-ptile > .ellipsis {
+  max-width: 100%;
+}
+
+/* ---- Optimizer character picker ---- */
+.pick-grid-big {
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 12px;
+}
+.pick-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.pick-cell .pick-tile {
+  width: 100%;
+  flex: 1;
+}
+.pick-tile.in-team {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.pick-tile:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.pick-search {
+  width: 100%;
+  padding-left: 34px;
+  height: 38px;
+  font-size: 14px;
+}
+.pick-status {
+  min-height: 16px;
+  display: inline-flex;
+  align-items: center;
+}
+.pick-bar {
+  display: block;
+  width: 86%;
+  height: 4px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+.pick-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+/* ---- Inventory ---- */
+.p2-summary-line {
+  margin-top: 8px;
+  gap: 6px 8px;
+  align-items: center;
+}
+.p2-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: default;
+}
+.p2-chip-x {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.8;
+}
+.p2-chip-x:hover,
+.p2-chip-x:focus-visible {
+  opacity: 1;
+  outline: 1px solid var(--accent);
+  border-radius: 3px;
+}
+.p2-floating {
+  position: sticky;
+  bottom: 10px;
+  z-index: 15;
+  box-shadow: var(--shadow);
+  background: var(--surface);
+}
+.p2-hi {
+  color: var(--accent-2);
+  font-weight: 700;
+}
+.p2-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border-strong);
+  font-size: 12.5px;
+}
+.p2-icon-btn {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 4px;
+}
+.p2-icon-btn:focus-visible,
+.p2-link:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.p2-upgrade {
+  color: var(--success);
+}
+.p2-link {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  max-width: 120px;
+  color: var(--text);
+}
+.p2-link:hover span {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.p2-vs {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+.p2-vs.better {
+  color: var(--success);
+}
+.p2-vs.worse {
+  color: var(--danger);
+}
+.p2-vs.same {
+  color: var(--muted);
+}
+.p2-tint-locked {
+  background-image: linear-gradient(90deg, var(--info-soft), transparent 60%);
+}
+.p2-tint-g-sss,
+.p2-tint-g-ss,
+.p2-tint-g-s {
+  background-image: linear-gradient(90deg, rgba(243, 183, 76, 0.18), transparent 60%);
+}
+.p2-tint-g-a,
+.p2-tint-g-b {
+  background-image: linear-gradient(90deg, var(--success-soft), transparent 60%);
+}
+.p2-tint-g-c,
+.p2-tint-g-d {
+  background-image: linear-gradient(90deg, var(--info-soft), transparent 50%);
+}
+.p2-tint-g-e,
+.p2-tint-g-f {
+  background-image: linear-gradient(90deg, var(--danger-soft), transparent 50%);
+}
+.piece-preview {
+  position: fixed;
+  z-index: 3000;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.piece-preview .pp-head {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.piece-preview .pp-main {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.piece-preview .pp-subs {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.piece-preview .pp-sub {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+}
+.piece-preview .pp-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+}
+/* 5.0.138: the "Equipped on" character button grows with its 32 px avatar. */
+.btn.sm.p2-holder {
+  height: auto;
+  min-height: 26px;
+  padding: 2px 8px 2px 4px;
+}

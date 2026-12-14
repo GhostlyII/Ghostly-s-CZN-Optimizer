@@ -1,0 +1,117 @@
+/* Suggested relics panel (layout round lane B, 2026-12-03). The slot cards reuse the Save Data card look (.sd-slots / .sd-slot in laneA.css). */
+.sugg-panel {
+  width: 100%;
+  min-width: 0;
+  container: suggested-relics / inline-size;
+}
+.sugg-panel .sd-slots {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+}
+@container suggested-relics (max-width: 459px) {
+  .sugg-panel .sd-slots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.sugg-head {
+  flex-wrap: wrap;
+  min-height: 36px;
+}
+.sugg-head-select {
+  margin-left: auto;
+  max-width: 100%;
+}
+.sugg-info {
+  gap: 4px 8px;
+}
+.sugg-lead {
+  margin: 0 0 8px;
+}
+.sugg-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+.sugg-pick .sugg-pick-open {
+  max-width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+.sugg-panel .sd-slot-text,
+.sugg-slot-why {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* chips sit under the name: 2px button padding + 32px picture + 6px gap */
+.sugg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding-left: 40px;
+}
+.sugg-none {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 36px;
+}
+.sugg-slot-why {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+.sugg-slot-choices > summary {
+  cursor: pointer;
+  padding-block: 3px;
+}
+.sugg-slot-choices > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.sugg-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+}
+.sugg-choice .relic-strip-item {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+.sugg-actions {
+  gap: 6px 12px;
+  margin-top: 8px;
+}
+.sugg-why {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+.sugg-why p {
+  margin: 0;
+}
+
+.sugg-compact {
+  min-width: 0;
+  padding: 8px 10px;
+}
+.sugg-compact .sugg-head {
+  min-height: 0;
+  margin-bottom: 6px;
+}
+.sugg-compact .sugg-slot {
+  padding: 6px 8px;
+}
+.sugg-compact .sugg-chips {
+  padding-left: 32px;
+}

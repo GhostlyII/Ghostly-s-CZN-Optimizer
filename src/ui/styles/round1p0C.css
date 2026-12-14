@@ -1,0 +1,40 @@
+/* Round 1.0 lane C1 (2026-12-04): score help trigger and card. */
+.score-help-trigger {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  cursor: help;
+  text-decoration: underline dotted var(--faint);
+  text-underline-offset: 3px;
+}
+.score-help-trigger:focus-visible { outline: 2px solid var(--accent, currentColor); outline-offset: 2px; }
+.score-help-panel { min-width: 240px; max-width: 340px; }
+.score-help-list { margin: 2px 0 0; padding-left: 18px; }
+
+/* Round 1.0 C3: keep the results column top clear of the sticky header / narrow bar after an automatic scroll. */
+[data-testid="opt-results"].opt-results-col { scroll-margin-top: 72px; }
+
+/* Round 1.0 C4 (N1): Relics & team on the Optimizer page. The two relic cards sit side by side once their own container is wide enough. */
+.opt-relics-stack { container-type: inline-size; container-name: relicspair; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.opt-relics-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; min-width: 0; }
+.opt-relics-pair > * { min-width: 0; box-sizing: border-box; }
+/* Same card padding and 36 px header as the rows above (laneA.css .fold-col > .card). */
+.opt-relics-pair > .card,
+.opt-relics-pair > .card.tight,
+.opt-relics-stack > .card,
+.opt-relics-stack > .card.tight {
+  padding: 16px;
+}
+.opt-relics-pair > .card > .card-head,
+.opt-relics-stack > .card > .card-head {
+  min-height: 36px;
+}
+/* the owner 2026-12-11: Save Data relics and Suggested relics look alike: the same tile grid (relicTile.css, 2026-12-12). */
+/* Team buffs: two entries per line where they fit, one when narrow. */
+.opt-buff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 10px 16px; align-items: start; }
+.opt-buff-grid > * { min-width: 0; }
+
+.sd-slot .savedata-change { align-self: flex-start; margin-top: 4px; }

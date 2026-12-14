@@ -1,0 +1,80 @@
+/* Lane B (beta 2): Teams. Include picker, Show more, locks, and the layout fixes for narrow cards and many columns. */
+
+/* The "Copy to..." menu never grows past its card (Full-Scale Offensive and Great Rift overflow). */
+.team-copy-select {
+  min-width: 0;
+  max-width: 100%;
+  width: auto;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.plan-head-actions {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.plan-head-actions .select {
+  flex: 0 1 140px;
+}
+
+/* Columns: a minimum width so chips never clip; when they do not fit the row scrolls sideways inside the page, and on wide windows they grow. */
+.plan-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  padding-bottom: 4px;
+}
+.team-grid {
+  overscroll-behavior: contain;
+}
+.team-grid > .team-pick.compact {
+  min-width: 0;
+}
+.team-grid > .team-grid-head,
+.team-weakness-group > .team-grid-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface);
+}
+.team-grid > .team-grid-more,
+.team-weakness-group > .team-grid-more {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  background: var(--surface);
+  display: flex;
+  justify-content: center;
+}
+.team-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.team-grid > .team-grid-more .team-more,
+.team-weakness-group > .team-grid-more .team-more {
+  margin-top: 0;
+  padding: 4px 0;
+}
+.ct-more {
+  padding: 8px 12px;
+  justify-content: flex-start;
+}
+
+/* Include picker and slot locks. */
+.team-include-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.plan-lock.on {
+  color: var(--accent);
+}
+.plan-new {
+  align-self: flex-start;
+}

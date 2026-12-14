@@ -1,0 +1,229 @@
+/* RelicTile (2026-12-12): the one relic card of the Relics page, Suggested relics and Save Data. Colours are tokens, so light and dark both work. */
+.rtile {
+  --rt: var(--border-strong);
+  --rt-text: var(--text);
+  --rtile-h: 188px;
+  position: relative;
+  min-width: 0;
+  height: var(--rtile-h); /* Relics page: fixed, so grid rows never change height; Details grows an overlay instead */
+}
+/* Suggested relics and Save Data: the height fits the content; the cards of a row stretch to the same height. */
+.rtile.rtile-toggle, .rtile.rtile-hidden { height: auto; display: flex; flex-direction: column; }
+.rtile.rtile-toggle > .rtile-card, .rtile.rtile-hidden > .rtile-card { flex: 1 1 auto; height: auto; }
+.rtile.rtile-open { z-index: 30; }
+.rtile-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 7px 8px;
+  background: var(--surface-2);
+  border: 1px solid color-mix(in srgb, var(--rt) 42%, var(--border));
+  border-left: 3px solid var(--rt);
+  border-radius: var(--radius-sm);
+}
+/* Details: the whole card in a portal on document.body, fixed over the card (JS sets left / top / width), above everything. */
+.rtile.rtile-portal {
+  position: fixed;
+  height: auto;
+  overflow-y: auto; /* never taller than the viewport (JS sets max-height): scrolls inside, Close stays pinned */
+  border-radius: var(--radius-sm);
+  z-index: 1000;
+  outline: none;
+}
+/* Details (the owner 2026-12-12): the same floating box as the Suggested-relic pop-up (surface, full border, radius), lifted by a soft drop shadow; no page dim. */
+.rtile-card.rtile-overlay, .popover-panel {
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.22), 0 14px 36px rgb(0 0 0 / 0.38);
+}
+.rtile-card.rtile-overlay {
+  height: auto;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+}
+.rtile-effects { flex: 1 1 auto; min-height: 0; font-size: 0.85em; line-height: 1.3; color: var(--muted); }
+.rtile-effects .relic-lines { gap: 2px; }
+.rtile-effect-line { font-size: 0.85em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rtile-effects.clipped { overflow: hidden; }
+/* Round 4: the Details button sits at the bottom right; the clipped effect area ends above it, so text never runs under it. */
+.rtile-effects.clipped.reserve-details { margin-bottom: 24px; }
+.rtile-effects.clipped.fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 34px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 34px), transparent);
+}
+.rtile-details { position: absolute; right: 8px; bottom: 4px; z-index: 1; background: var(--surface-2); }
+.rtile-card.rtile-overlay > .rtile-details { position: sticky; right: auto; bottom: 4px; align-self: flex-end; margin-top: 4px; }
+.rtile-footwrap { margin-top: auto; }
+.rtile.rarity-uncommon { --rt: var(--uncommon); --rt-text: var(--r-text-uncommon); }
+.rtile.rarity-rare { --rt: var(--rare); --rt-text: var(--r-text-rare); }
+.rtile.rarity-legend { --rt: var(--legendary); --rt-text: var(--r-text-legendary); }
+.rtile.rarity-unique { --rt: var(--mythic); --rt-text: var(--r-text-mythic); }
+.rtile-toggle { cursor: pointer; }
+.rtile-head { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.rtile-face {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+button.rtile-facebtn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+button.rtile-facebtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rtile-pic {
+  flex: none;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--rt) 55%, transparent);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--rt) 40%, transparent), color-mix(in srgb, var(--rt) 8%, transparent));
+}
+.rtile-pic img { display: block; border-radius: 8px; }
+.rtile-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.rtile-name { color: var(--rt-text); font-size: 14px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+/* Round 4 (Relics page cards): the name area always holds two lines, so meta, rarity tag and stat bar line up across a row. */
+.rtile-fixed .rtile-name { font-size: 13px; line-height: 1.15; min-height: 2.3em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.rtile-meta { color: var(--muted); font-size: 11.5px; line-height: 1.2; }
+.rtile-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+.rtile-tags .badge { margin: 0; }
+/* The stat row: a thin bar across the header column, value right after its label. */
+.rtile-stat { display: flex; align-items: center; gap: 5px; box-sizing: border-box; width: 100%; padding: 1px 6px; font-size: 11.5px; line-height: 1.4; color: var(--muted); background: color-mix(in srgb, var(--rt) 10%, var(--surface-3)); border-radius: 4px; }
+.rtile-stat-value { color: var(--text); font-variant-numeric: tabular-nums; }
+.rtile-actions { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.rtile-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.rtile-chevron:hover { color: var(--text); background: var(--surface-3); }
+.rtile .relic-lines { margin: 0; flex: none; }
+.rtile b.num { color: var(--accent); font-variant-numeric: tabular-nums; }
+.rtile-foot { display: flex; flex-direction: column; gap: 2px; }
+
+/* Rarity tag. Mythic is the game's "Unique" grade. */
+.badge.rarity-badge-common { color: var(--text-2); background: var(--surface-3); }
+.badge.rarity-badge-uncommon { color: var(--r-text-uncommon); background: color-mix(in srgb, var(--uncommon) 16%, transparent); }
+.badge.rarity-badge-rare { color: var(--r-text-rare); background: color-mix(in srgb, var(--rare) 16%, transparent); }
+.badge.rarity-badge-legend { color: var(--r-text-legendary); background: color-mix(in srgb, var(--legendary) 18%, transparent); }
+.badge.rarity-badge-unique, .badge.rarity-badge-mythic { color: var(--r-text-mythic); background: color-mix(in srgb, var(--mythic) 16%, transparent); }
+/* List view: the name takes the rarity colour too. */
+.relic-row.rarity-uncommon .relic-row-name > b { color: var(--r-text-uncommon); }
+.relic-row.rarity-rare .relic-row-name > b { color: var(--r-text-rare); }
+.relic-row.rarity-legend .relic-row-name > b { color: var(--r-text-legendary); }
+.relic-row.rarity-unique .relic-row-name > b { color: var(--r-text-mythic); }
+
+/* The same grid on the Save Data and Suggested relics: three across where the card is wide enough, else one column (never 2 + 1). */
+.card .sd-slots.rtile-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+.card .sd-slots.rtile-slots > .sd-slot { padding: 0; background: none; border: 0; }
+.sd-slot-empty { padding: 10px; border: 1px dashed var(--border-strong); border-radius: var(--radius-sm); min-height: 96px; }
+.card.rtile-cont { container: rtilecont / inline-size; }
+@container rtilecont (max-width: 779px) { .card .sd-slots.rtile-slots { grid-template-columns: minmax(0, 1fr); } }
+@container suggested-relics (max-width: 779px) { .card .sd-slots.rtile-slots { grid-template-columns: minmax(0, 1fr); } }
+.sugg-choice .rtile, .sugg-panel [data-testid="advisor-situational-row"] .rtile { flex: 1; }
+.rtile-slots .rtile, .sugg-choice .rtile { width: 100%; }
+.sd-slot-empty .savedata-change { margin-top: 6px; }
+/* Cards of one row stretch to the same height. */
+.rtile-slots > .sd-slot { align-self: stretch; }
+.rtile-slots .sugg-pick { flex: 1 1 auto; align-items: stretch; }
+.rtile-slots .sugg-pick > .rtile { flex: 1 1 auto; }
+/* Suggested relics (the owner 2026-12-12): each slot is a subgrid of three shared rows (label, card, "Choices and conditions"), so the cards still line up
+   across columns but opening one column's choices only grows the choices row, never the other columns' cards. */
+.sugg-panel .card .sd-slots.rtile-slots, .card.sugg-panel .sd-slots.rtile-slots { grid-template-rows: auto auto auto; }
+.sugg-panel .rtile-slots > .sugg-slot { display: grid; grid-row: span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); min-width: 0; row-gap: 0; align-content: start; }
+/* Round 6 fix (the owner 2026-12-12): every child stays inside its column (the subgrid's own auto column let wide alternatives push the top card across). */
+.sugg-panel .rtile-slots > .sugg-slot > * { min-width: 0; }
+.sugg-panel .rtile-slots > .sugg-slot > .sd-slot-label { margin-bottom: 6px; }
+.sugg-panel .rtile-slots > .sugg-slot > .sugg-slot-choices { margin-top: 6px; }
+.sugg-panel .rtile-slots > .sugg-slot > .sd-slot-label { grid-row: 1; }
+.sugg-panel .rtile-slots > .sugg-slot > .sugg-pick, .sugg-panel .rtile-slots > .sugg-slot > .sugg-none { grid-row: 2; }
+.sugg-panel .rtile-slots > .sugg-slot > .sugg-slot-choices { grid-row: 3; align-self: start; }
+/* Relics page only (round 3b): 340px cards, a slimmer page gutter, and on very wide screens (2400px and up) a wider content cap, so with the sidebar open
+   the grid shows about 3 per row at 1280, 4 at 1920 and 5 to 6 at 2560. */
+.page.page-relics { padding-left: 14px; padding-right: 14px; }
+.page-relics .relic-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+/* 1280 wide: 3 cards need a slightly smaller minimum (the sidebar, gutters and scrollbar leave about 1000px). */
+@media (max-width: 1500px) { .page-relics .relic-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); } }
+@media (min-width: 2400px) { .page.page-relics { max-width: 2300px; } }
+
+/* Suggested relics: the pick fills its grid column like the Save Data cards (the popover wrapper is inline by default). */
+.rtile-slots .sugg-pick, .rtile-slots .sugg-pick > *, .rtile-slots .sugg-pick .rtile, .rtile-slots .sugg-pick .rtile-facebtn { width: 100%; max-width: none; box-sizing: border-box; }
+
+/* BiS: the one top pick of a slot in Suggested relics. Gold, so it never reads as a Fits badge. */
+.badge.bis {
+  color: var(--r-text-legendary);
+  background: color-mix(in srgb, var(--legendary) 26%, transparent);
+  border: 1px solid color-mix(in srgb, var(--legendary) 60%, transparent);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* How to obtain: chips. */
+.obtain-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.obtain-details { margin-top: 4px; }
+.obtain-details > summary { color: var(--accent); cursor: pointer; list-style: none; }
+.obtain-details > summary::-webkit-details-marker { display: none; }
+.obtain-details > summary::after { content: ' \25B8'; }
+.obtain-details[open] > summary::after { content: ' \25BE'; }
+.obtain-details > summary:hover { text-decoration: underline; }
+.obtain-drops { display: flex; flex-direction: column; gap: 4px; max-height: 120px; margin-top: 3px; padding: 4px; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+
+/* Show the math: "label: value" rows in the normal font. */
+.relic-math-rows { display: flex; flex-direction: column; gap: 1px; line-height: 1.4; }
+.relic-math-row { display: block; overflow-wrap: anywhere; }
+.relic-math-label { color: var(--muted); }
+
+/* Actions (Compare / Change) sit in the top-right corner over the name row, so the meta, tags and stat rows keep the full width beside the picture. */
+.rtile-head.rtile-has-actions { position: relative; }
+.rtile-head.rtile-has-actions .rtile-actions { position: absolute; top: 0; right: 0; }
+.rtile-head.rtile-has-actions .rtile-name { padding-right: 92px; }
+
+/* Round 4: one look for the relic popup and the Details overlay. Sections are separated by a clear gap and a thin divider, spacing inside a section is tight;
+   one heading style, one body text style, one chip size (the .badge size), actions as matching small buttons on one row. */
+.rpanel { display: flex; flex-direction: column; gap: 0; }
+.rpanel > :first-child { margin-bottom: 2px; }
+.rsec { display: flex; flex-direction: column; gap: 3px; }
+.rpanel > .rsec, .rtile-overlay > .rsec, .rtile-overlay > .rtile-footwrap { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--border); }
+.rsec-h { margin: 0 0 1px; color: var(--text); font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; line-height: 1.3; }
+.rtext { font-size: 12.5px; line-height: 1.4; color: var(--text-2); overflow-wrap: anywhere; }
+.rtext-lead { color: var(--text-2); font-weight: 600; }
+.rtile-overlay .relic-lines, .rtile-overlay .relic-line { font-size: 12.5px; line-height: 1.4; color: var(--text-2); }
+.rtile-overlay .relic-lines { gap: 4px; }
+.rchip { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; box-sizing: border-box; border-radius: 5px; font-size: 11px; font-weight: 600; line-height: 1; white-space: nowrap; color: var(--text-2); background: var(--surface-3); }
+.rsec .obtain-details { margin-top: 3px; }
+.ract { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ract .btn { flex: none; height: 24px; }
+.rpanel .relic-math-rows { margin-top: 6px; }
+
+/* Round 6 (the owner 2026-12-12): one relic pop-up layout for the Details box and the Suggested relic pop-up. */
+.rpop-head { display: flex; gap: 10px; align-items: flex-start; }
+.rpop-title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.rpop-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.rpop-head > .rtile-actions { margin-left: auto; }
+.rpop-lines { margin: 0; padding: 0; gap: 4px; }
+.rpop-lines .relic-line, .rtile-overlay .relic-line { font-size: 12.5px; line-height: 1.4; }
+.rpop-x { flex: none; margin: -4px -4px 0 auto; padding: 4px; line-height: 0; }
+.rpop-head > .rtile-actions + .rpop-x { margin-left: 4px; }

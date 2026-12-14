@@ -1,0 +1,256 @@
+/* Phase 4 page improvements: Import / Export, Game Reader, Game data, Profiles, Settings. */
+
+.stepper { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.stepper li { display: flex; gap: 8px; align-items: flex-start; }
+.stepper .step-mark { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--border-strong); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text-muted, inherit); }
+.stepper li.done .step-mark { background: var(--accent); border-color: var(--accent); color: #fff; }
+.stepper li.current .step-mark { border-color: var(--accent); color: var(--accent-2); font-weight: 700; }
+.stepper li.done { opacity: 0.8; }
+
+.sync-next { font-size: 15px; padding: 10px 18px; align-self: flex-start; }
+
+.dropzone { border: 2px dashed var(--border-strong); border-radius: 10px; padding: 12px; text-align: center; transition: background 0.1s, border-color 0.1s; }
+.drop-overlay { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--bg, #000) 70%, transparent); pointer-events: none; }
+.drop-overlay-box { border: 3px dashed var(--accent); border-radius: 16px; background: var(--accent-soft); padding: 40px 60px; font-size: 20px; font-weight: 600; }
+.dropzone.over { border-color: var(--accent); background: var(--accent-soft); }
+
+.p4-tabs { display: flex; flex-wrap: wrap; gap: 4px; position: sticky; top: 0; z-index: 5; background: var(--bg, var(--surface)); padding: 6px 0; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+.p4-tabs button { background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 5px 12px; color: inherit; cursor: pointer; }
+.p4-tabs button.on { background: var(--accent-soft); border-color: var(--accent); }
+
+.p4-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.p4-stat { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; cursor: pointer; }
+.p4-stat b { font-size: 22px; }
+
+.gd-relic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.gd-relic-grid .card { min-width: 0; }
+
+.profile-colour { flex: none; width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; }
+.profile-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+
+.step-chip { display: inline-flex; gap: 4px; align-items: center; }
+
+.kbd-search { max-width: 360px; }
+.danger-zone { border-color: var(--danger, #c0392b); }
+
+.safety-strip { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.cell-pic { display: inline-flex; align-items: center; gap: 4px; }
+
+@media (max-width: 700px) {
+  .p4-cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Game Reader (GR1, GR2, GR8, GR12), 2026-11-23 */
+.reader-safety { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--border); border-left: 3px solid var(--info); border-radius: 8px; margin-top: 8px; }
+.reader-safety svg { flex: none; margin-top: 2px; }
+.helpers-hub { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+.reader-tab { display: inline-flex; align-items: center; gap: 4px; }
+.scan-last-thumb { width: 120px; max-height: 80px; object-fit: contain; border-radius: 6px; border: 1px solid var(--border); }
+.equip-cell-set { flex-wrap: nowrap; white-space: nowrap; }
+
+/* Game data → Bosses, 2026-11-23 */
+.bosses-list { display: grid; gap: 8px; }
+.bosses-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: start; }
+.bosses-face { width: 64px; height: 64px; }
+.bosses-fights { width: 100%; }
+.bosses-fights td, .bosses-fights th { padding: 3px 6px; }
+
+/* R3+R4: tab strip shared by Inventory|Assessment and Optimizer|Compare builds. */
+.page-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 28px 8px; position: sticky; top: 0; z-index: 6; background: var(--bg, var(--surface)); border-bottom: 1px solid var(--border); }
+.page-tabs button { background: transparent; border: 1px solid var(--border); border-radius: 10px; padding: 8px 22px; font-size: 15px; font-weight: 600; color: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.page-tabs button:hover { background: var(--accent-soft); }
+.page-tabs button.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.ctx-menu { position: fixed; z-index: 9998; min-width: 170px; background: var(--surface, #1a1d27); border: 1px solid var(--border-strong); border-radius: 10px; padding: 4px; box-shadow: 0 8px 28px rgba(0,0,0,.45); display: flex; flex-direction: column; }
+.ctx-title { padding: 4px 10px; font-size: 12px; opacity: .7; }
+.ctx-item { text-align: left; background: transparent; border: 0; color: inherit; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+.ctx-item:hover, .ctx-item:focus-visible { background: var(--accent-soft); }
+.kb-results { outline: none; }
+.kb-results:focus-visible { outline: 1px dashed var(--accent); outline-offset: 4px; border-radius: 10px; }
+.kb-on { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 12px; }
+
+/* Settings is one scrolling page (2026-11-27): sections with room to land under the sticky tab bar, and a Back to top button. */
+.settings-sec { scroll-margin-top: 64px; margin-bottom: 28px; }
+.settings-top { position: fixed; right: 28px; bottom: 44px; z-index: 20; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4); }
+
+/* Optimizer: compare checkboxes on result cards (2026-11-27). */
+.opt-compare-tick { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; margin: 0 6px 0 -4px; cursor: pointer; color: var(--muted); }
+.opt-compare-tick input { width: 16px; height: 16px; margin: 0; cursor: pointer; }
+.opt-compare-bar { position: sticky; top: calc(var(--route-h, 0px) + var(--pinned-h, 0px)); z-index: 6; gap: 10px; padding: 8px 12px; margin-bottom: 8px; border: 1px solid var(--accent); border-radius: 10px; background: var(--surface); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), inset 0 0 0 100vmax var(--accent-soft); }
+/* Settings sections use the full page width instead of one narrow column (the owner, 2026-11-27: Settings page wider). */
+.settings-sec > .grid.cols-2 { grid-template-columns: minmax(0, 1fr); max-width: 1180px; }
+
+/* Relics compare tray (2026-11-27): docked at the bottom of the page area, solid, grows upward, never pushes the list. */
+.relic-tray { position: fixed; bottom: 30px; z-index: 30; box-sizing: border-box; max-height: 62vh; display: flex; flex-direction: column; padding: 12px 16px; background: var(--surface); border: 1px solid var(--accent); border-bottom: 0; border-radius: 12px 12px 0 0; box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.5); }
+.relic-tray.over { box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.5), 0 0 0 2px var(--accent); }
+.relic-tray-scroll { overflow: auto; min-height: 0; }
+.relic-tray-grid { display: grid; gap: 4px 12px; align-items: start; }
+.relic-tray-head { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); cursor: grab; }
+.relic-tray-head.over { border-color: var(--accent); background: var(--accent-soft); }
+.relic-tray-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.relic-tray-label { padding-top: 4px; }
+.relic-tray-cell { min-width: 0; overflow-wrap: anywhere; padding: 4px 2px; border-top: 1px solid var(--border); }
+.relic-tray-cell.differs { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.relic-tray-cell.clamped { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.relic-tray.relic-tray-empty { padding: 14px 16px; text-align: center; border-style: dashed; border-bottom: 0; }
+
+/* Relics compare panel (5.0.124): in the page under the filters, a solid card; the old bottom dock is gone. */
+.relic-panel { box-sizing: border-box; display: flex; flex-direction: column; margin-bottom: 12px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--accent); border-radius: 12px; }
+.relic-panel.over { box-shadow: 0 0 0 2px var(--accent); }
+.relic-damage-section { margin-top: 14px; padding: 10px 12px; border-left: 4px solid var(--accent); border-radius: 8px; background: var(--accent-soft); }
+.relic-damage-head h3 { font-size: 16px; }
+.relic-damage-who { height: 34px; font-size: 14px; font-weight: 600; min-width: 180px; }
+/* The Relics compare panel keeps the view still by itself (scroll compensation); the browser's own scroll anchoring would move it twice. */
+.main { overflow-anchor: none; }
+/* 5.0.125: the whole column under the pointer lights up while a relic is dragged over it (drop = replace that column). */
+.relic-tray-cell.col-over, .relic-tray-head.over { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent), inset -2px 0 0 var(--accent); }
+.relic-diff { margin-left: 4px; font-weight: 600; }
+.relic-diff.up { color: var(--success); }
+.relic-diff.down { color: var(--danger); }
+/* Relics compact list view (5.0.125). */
+.relic-list { display: flex; flex-direction: column; gap: 4px; }
+.relic-row { display: grid; grid-template-columns: 48px minmax(180px, 260px) minmax(0, 1fr) 70px auto; align-items: center; gap: 12px; padding: 4px 10px; border: 1px solid var(--border); border-left: 3px solid var(--relic-frame, var(--border-strong)); border-radius: 8px; background: var(--surface); cursor: grab; }
+.relic-row.rarity-uncommon { --relic-frame: var(--uncommon); }
+.relic-row.rarity-rare { --relic-frame: var(--rare); }
+.relic-row.rarity-legend { --relic-frame: var(--legendary); }
+.relic-row.rarity-unique { --relic-frame: var(--instinct); }
+.relic-row-name { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+.relic-row-chips { gap: 4px; flex-wrap: wrap; }
+.relic-row-effect { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; color: var(--text-2); }
+.relic-row-stat { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+
+/* Dashboard big cards (5.0.125): the info rows leave room for the partner picture, so the info text is never hidden under it. */
+.top-build.has-partner .top-build-info > .row { padding-right: 37%; }
+@media (max-width: 1200px) { .top-build.has-partner .top-build-info > .row { padding-right: 0; } }
+/* 5.0.125 review: an explicit Add area right of the columns; the columns themselves fill the rest and replace on drop. */
+.relic-tray-body { display: flex; gap: 12px; align-items: stretch; }
+.relic-tray-main { flex: 1; min-width: 0; }
+.relic-tray-add { flex: 0 0 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; padding: 10px; border: 2px dashed var(--border-strong); border-radius: 10px; color: var(--muted); }
+.relic-tray-add.over { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+.relic-tray-grid { align-items: stretch; }
+
+/* 5.0.128 Relics compare: the picked card large enough to read, its text beside it; the picker opens below with all damage cards. */
+.relic-card-pick { position: relative; display: flex; gap: 14px; align-items: flex-start; margin-top: 4px; }
+.relic-card-info { flex: 1; min-width: 0; }
+.relic-card-title { font-size: 15px; }
+.card-face { position: relative; flex: none; box-sizing: border-box; padding: 0; overflow: hidden; border-radius: 10px; border: 2px solid var(--card-attr, var(--border-strong)); background: var(--surface-2); color: #fff; font: inherit; text-align: center; transition: transform 0.12s ease; }
+button.card-face { cursor: pointer; }
+button.card-face:hover { transform: translateY(-2px); }
+.card-face.lg { width: 120px; height: 180px; }
+.card-face.md { width: 96px; height: 144px; }
+.card-face img, .card-face-blank { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.card-face-cost { position: absolute; top: 5px; left: 5px; min-width: 22px; height: 22px; padding: 0 4px; box-sizing: border-box; border-radius: 11px; display: grid; place-items: center; font-size: 13px; font-weight: 800; background: rgba(8, 10, 18, 0.82); border: 1px solid var(--card-attr, rgba(255, 255, 255, 0.5)); }
+.card-face-type { position: absolute; top: 7px; right: 6px; padding: 1px 5px; border-radius: 6px; font-size: 10px; font-weight: 600; background: rgba(8, 10, 18, 0.72); }
+.card-face-name { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 6px 6px; font-size: 12px; font-weight: 700; line-height: 1.15; background: linear-gradient(transparent, rgba(5, 6, 12, 0.94) 42%); text-shadow: 0 1px 2px #000; }
+.card-face.md .card-face-name { font-size: 11px; padding-bottom: 5px; }
+.card-face.selected { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.card-face:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card-face.ego .card-face-type { color: var(--legendary); }
+.card-face.attr-passion { --card-attr: var(--passion); }
+.card-face.attr-order { --card-attr: var(--order); }
+.card-face.attr-justice { --card-attr: var(--justice); }
+.card-face.attr-void { --card-attr: var(--void); }
+.card-face.attr-instinct { --card-attr: var(--instinct); }
+.card-picker { position: absolute; z-index: 45; top: -4px; left: 134px; right: 0; max-height: 440px; overflow: auto; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 12px 24px; padding: 12px; background: var(--surface); border: 1px solid var(--accent); border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55); }
+.card-picker-title { margin-bottom: 4px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.card-picker-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+.card-picker-item { display: flex; flex-direction: column; gap: 3px; width: 96px; }
+/* 5.0.130: what the card does, where it comes from and its copies, up to three short lines (full text on hover). */
+.card-picker-from { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; white-space: pre-line; line-height: 1.3; min-height: calc(1.3em * 2); }
+.card-picker-from.main { color: var(--accent); }
+/* Applies row: ● counts, ◐ only in a situation, ✕ never, ○ not in these numbers. */
+.relic-applies-mark { font-weight: 700; }
+.relic-applies.always .relic-applies-mark { color: var(--success); }
+.relic-applies.when .relic-applies-mark { color: var(--warning); }
+.relic-applies.never { color: var(--danger); }
+.relic-applies.none { color: var(--muted); }
+/* Expand: the comparison fills the page area. */
+.relic-panel.expanded { position: fixed; z-index: 40; margin: 0; overflow: auto; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6); }
+/* 5.0.129: a keyword with the game's description on hover (Relics cards and list, compare Effects, suggested relics). */
+.kw { text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, var(--accent) 75%, transparent); text-underline-offset: 2px; cursor: help; }
+/* 5.0.131: the character's Cards tab, every card with its art, full text and epiphany buttons. */
+.char-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); gap: 12px; align-items: stretch; }
+.char-card-tile { display: flex; gap: 12px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); min-width: 0; }
+.char-card-tile.main { border-color: var(--accent); }
+.char-card-info { flex: 1; min-width: 0; }
+.char-card-name { font-size: 14px; }
+.char-card-text { overflow-wrap: anywhere; line-height: 1.4; }
+/* 5.0.132: enemy level control and the worked-out Hit ("Show the math"). */
+.relic-enemy { margin-left: 4px; }
+.relic-math { line-height: 1.5; overflow-wrap: anywhere; color: var(--text-2); }
+.relic-math-toggle { padding: 0 6px; height: auto; vertical-align: baseline; }
+
+/* 5.0.133: Save Data relics card (character page and Optimizer). */
+.savedata-relics {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.savedata-manual summary {
+  cursor: pointer;
+}
+
+/* 5.0.133 calmer look: secondary explanations folded behind one quiet toggle. */
+.calm-details > summary {
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.calm-details > summary::-webkit-details-marker {
+  display: none;
+}
+.calm-details > summary::before {
+  content: "\25B8";
+  display: inline-block;
+  width: 1em;
+  transition: transform 0.12s ease;
+}
+.calm-details[open] > summary::before {
+  transform: rotate(90deg);
+}
+.calm-details > summary:hover {
+  color: var(--text);
+}
+
+/* 5.0.134 first-run tutorial: a highlighted spot (the rest dimmed) and a bubble. */
+.tour-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+}
+/* Toasts (load notices on a first start) stay readable and clickable above the tour. */
+.tour-layer ~ .toasts,
+body:has(.tour-layer) .toasts {
+  z-index: 1001;
+}
+.tour-dim {
+  position: absolute;
+  background: rgba(8, 10, 16, 0.55);
+  pointer-events: auto;
+}
+.tour-spot {
+  position: absolute;
+  border-radius: 10px;
+  outline: 2px solid var(--accent);
+  /* Look, don't touch: a click inside the highlight could open a dialog under the tour. */
+  pointer-events: auto;
+}
+.tour-bubble {
+  position: absolute;
+  pointer-events: auto;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  max-width: calc(100vw - 24px);
+}
+
+/* Sync region (5.0.135): the server choice is required; until it is made the menu is outlined in the accent colour. */
+.select.needs-choice {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}

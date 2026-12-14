@@ -1,0 +1,37 @@
+/* U2: the partner passive button sits in the List toolbar; its popover opens under the button, left-aligned. */
+.list-partner-passive {
+  position: relative;
+  display: inline-flex;
+}
+.char-popover.list-partner-popover {
+  top: calc(100% + 4px);
+  left: 0;
+  width: max-content;
+  max-width: min(420px, 80vw);
+}
+.list-partner-popover p {
+  margin: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+/* U1: the picture is being replaced for the current selection. */
+.char-list-image.updating {
+  opacity: 0.55;
+}
+/* U3: the percentage under the grade reads over bright portraits. */
+.char-row-rank .char-row-pct {
+  margin-top: 1px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text);
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.9), 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+:is([data-theme='eye-saver'], [data-theme='high-contrast']) .char-row-rank .char-row-pct {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: var(--surface-3);
+  color: var(--text-2);
+  text-shadow: none;
+}

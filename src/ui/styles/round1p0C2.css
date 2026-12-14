@@ -1,0 +1,61 @@
+/* Round 1.0 lane C2: "What this build needs next", the damage split hierarchy. */
+.needs-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px 24px;
+  align-items: start;
+}
+.needs-part h4 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+.needs-part h4 .tiny {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  margin-left: 4px;
+}
+.needs-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.needs-place {
+  display: inline-block;
+  min-width: 1.6em;
+  font-weight: 600;
+}
+.needs-grey {
+  margin: 6px 0 0;
+  opacity: 0.8;
+}
+.needs-tag {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  background: var(--accent-soft);
+}
+.needs-tag.alt {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+/* A damage-split child row (Fracture, Agony) sits under DoT, smaller and fainter. */
+.bd-part-sub {
+  font-size: 12px;
+  opacity: 0.85;
+}
+.bd-part-sub .bd-part-label {
+  width: 130px;
+}

@@ -1,0 +1,4558 @@
+/* CZNO Optimizer design system: tokens, layout and components. Dark theme by default. */
+:root,
+[data-theme='dark'] {
+  --bg: #0b0d12;
+  --bg-2: #10131a;
+  --surface: #151923;
+  --surface-2: #1a1f2b;
+  --surface-3: #212736;
+  --border: #282f3f;
+  --border-strong: #364056;
+  --text: #e7eaf1;
+  --text-2: #b4bccb;
+  --muted: #8a93a6;
+  --faint: #7e879b;
+  --accent: #e8456f;
+  --accent-2: #ff6a8e;
+  --accent-soft: rgba(232, 69, 111, 0.14);
+  --info: #7c74ff;
+  --info-soft: rgba(124, 116, 255, 0.15);
+  --heat: #3fa9d0;
+  --success: #39c98a;
+  --success-soft: rgba(57, 201, 138, 0.14);
+  --warning: #f2b34a;
+  /* Warning as text: the same in dark; darker in light so small text keeps 4.5:1 or more (2026-11-20). */
+  --warning-text: #f2b34a;
+  --warning-soft: rgba(242, 179, 74, 0.14);
+  --danger: #ff5c5c;
+  --danger-soft: rgba(255, 92, 92, 0.14);
+  --uncommon: #5cc77d;
+  --rare: #4f8fff;
+  --legendary: #f3b74c;
+  --mythic: #a974ff;
+  /* Text-safe tokens (2026-12-03): for TEXT only. --r stays the art/border colour.
+     Ratios are against the control background (--bg-2) / white (light) or surface-3 / bg-2 (dark); WCAG, normal text needs 4.5.
+     light  Legendary #c98a15 -> --r-text-legendary #86580a : 2.95 -> 6.15 on white, 5.06 on #e6e9f0
+     light  Uncommon  #2e9e52 -> --r-text-uncommon  #1c7436 : 2.82 -> 4.80 on #e6e9f0 (editor control bg)
+     light  Rare      #2a6fe0 -> --r-text-rare      #1d5fcf : 3.88 -> 4.81 on #e6e9f0
+     dark   Uncommon unchanged (6.32 on #282f3f); Legendary unchanged (10.34 on #10131a);
+     dark   Rare #4f8fff -> #6b9dff : 4.27 -> 5.03 on #282f3f, 7.30 on #0b0d12
+     dark   secondary numbers --faint #7e879b -> --text-2-safe #9aa3b6 : 4.14 -> 5.89 on surface-3 #212736
+     light  secondary numbers --faint #6f7889 -> --text-2-safe #5b6576 : 3.86 -> 5.11 on surface-3 #eceff5 (4.84 on #e6e9f0) */
+  --r-text-uncommon: #5cc77d;
+  --r-text-rare: #6b9dff;
+  --r-text-legendary: #f3b74c;
+  --r-text-mythic: #c19bff;
+  --text-2-safe: #9aa3b6;
+  --passion: #ff6b5b;
+  --order: #4da3ff;
+  --justice: #f2c94c;
+  --void: #a974ff;
+  --instinct: #3fd08f;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'Cascadia Mono', 'Consolas', ui-monospace, monospace;
+  color-scheme: dark;
+}
+
+:is([data-theme='eye-saver'], [data-theme='high-contrast']) {
+  --bg: #eef0f4;
+  --bg-2: #e4e8ef;
+  --surface: #e9edf3;
+  --surface-2: #e5e9f0;
+  --surface-3: #dce2eb;
+  --border: #cbd3df;
+  --border-strong: #abb7c8;
+  --text: #202737;
+  --text-2: #3b4659;
+  --muted: #505c71;
+  --faint: #596579;
+  --accent: #ad3b5b;
+  --accent-2: #92334f;
+  --accent-soft: #ecdce4;
+  --info: #504a85;
+  --info-soft: #e1e0ed;
+  --heat: #267490;
+  --success: #256344;
+  --success-soft: #dce9e0;
+  --warning: #79541e;
+  --warning-text: #79541e;
+  --warning-soft: #eee5d5;
+  --danger: #9a3946;
+  --danger-soft: #eedfe3;
+  --uncommon: #799b87;
+  --rare: #7895bb;
+  --legendary: #af9363;
+  --mythic: #9a86b8;
+  --r-text-uncommon: #285d41;
+  --r-text-rare: #294d81;
+  --r-text-legendary: #6c4b19;
+  --r-text-mythic: #5d3d83;
+  --text-2-safe: #4d596d;
+  --overlay-text: #f7f8fc;
+  --overlay-muted: #d7dfed;
+  --overlay-gold: #f6d28c;
+  --overlay-positive: #a7e4c1;
+  --overlay-negative: #ffbdc7;
+  --value-red: #9b3c54;
+  --shadow: 0 10px 30px rgba(20, 24, 34, 0.13);
+  color-scheme: light;
+}
+
+[data-theme='eye-saver'] {
+  --bg: #D5C5A7;
+  --bg-2: #CDBA99;
+  --surface: #E3D6BD;
+  --surface-2: #EBDFC8;
+  --surface-3: #D9C7A8;
+  --border: #AD9671;
+  --border-strong: #8D6F49;
+  --text: #2E251B;
+  --text-2: #463628;
+  --text-2-safe: #544333;
+  --muted: #544333;
+  --faint: #574535;
+  --accent: #6C3A26;
+  --accent-2: #623420;
+  --accent-soft: #D6BE9F;
+  --info: #4A3A70;
+  --info-soft: #DFD3E4;
+  --heat: #28556C;
+  --success: #284E36;
+  --success-soft: #D7DEC0;
+  --warning: #644216;
+  --warning-text: #644216;
+  --warning-soft: #E9D5A9;
+  --danger: #78353D;
+  --danger-soft: #E8C9C7;
+  --r-text-uncommon: #285235;
+  --r-text-rare: #244B74;
+  --r-text-legendary: #644216;
+  --r-text-mythic: #553376;
+  --value-red: #78353D;
+  --shadow: 0 8px 24px rgba(57, 39, 20, 0.13);
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13.5px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: var(--accent-2);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+::selection {
+  background: var(--accent-soft);
+}
+/* Scrollbars (5.0.120): a floating pill. At rest 4 px wide and faint; when the area is hovered a faint rounded track appears behind it; pointing at the
+   pill grows it to 10 px (2.5x), dragging to 12 px with an accent glow. The bar itself is 18 px so the hit area stays big; the transparent border
+   plus background-clip keeps the pill inset from the edges. No arrows. */
+::-webkit-scrollbar {
+  width: 18px;
+  height: 18px;
+}
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-track {
+  background-color: transparent;
+  border: 4px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+:hover::-webkit-scrollbar-track {
+  background-color: color-mix(in srgb, var(--faint) 9%, transparent);
+}
+::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--faint) 38%, transparent);
+  border: 7px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+  min-height: 40px;
+  min-width: 40px;
+}
+:hover::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--faint) 62%, transparent);
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  border-width: 4px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--accent);
+  border-width: 3px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), inset 0 0 8px color-mix(in srgb, var(--accent) 60%, white);
+}
+/* Slimmer in pop-ups and small panels, same behaviour. */
+.popover ::-webkit-scrollbar,
+.popover::-webkit-scrollbar,
+.char-popover ::-webkit-scrollbar,
+.modal ::-webkit-scrollbar,
+.modal::-webkit-scrollbar,
+.dropdown ::-webkit-scrollbar,
+.tooltip ::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+.popover ::-webkit-scrollbar-thumb,
+.popover::-webkit-scrollbar-thumb,
+.char-popover ::-webkit-scrollbar-thumb,
+.modal ::-webkit-scrollbar-thumb,
+.modal::-webkit-scrollbar-thumb,
+.dropdown ::-webkit-scrollbar-thumb,
+.tooltip ::-webkit-scrollbar-thumb {
+  border-width: 4px;
+  min-height: 28px;
+}
+.popover ::-webkit-scrollbar-thumb:hover,
+.popover::-webkit-scrollbar-thumb:hover,
+.char-popover ::-webkit-scrollbar-thumb:hover,
+.modal ::-webkit-scrollbar-thumb:hover,
+.modal::-webkit-scrollbar-thumb:hover,
+.dropdown ::-webkit-scrollbar-thumb:hover,
+.tooltip ::-webkit-scrollbar-thumb:hover,
+.popover ::-webkit-scrollbar-thumb:active,
+.modal ::-webkit-scrollbar-thumb:active {
+  border-width: 2px;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- appearance (Settings) */
+/* A custom accent: its lighter and soft shades follow it. */
+:root[data-accent='custom'] {
+  --accent-2: color-mix(in srgb, var(--accent) 78%, white);
+  --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+:root[data-theme='eye-saver'][data-accent='custom'] {
+  --accent-2: color-mix(in srgb, var(--accent) 86%, black);
+  --accent-soft: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.app-bg-img {
+  position: absolute;
+  inset: -24px; /* room for the blur at the edges */
+  background-size: cover;
+  background-position: center 20%;
+}
+.app-bg-dim {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+}
+.has-bg body {
+  background: var(--bg);
+}
+.has-bg .app {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+.has-bg .sidebar,
+.has-bg .statusbar {
+  background: color-mix(in srgb, var(--bg-2) 86%, transparent);
+}
+/* Frosted panels: mostly opaque and blurring what is behind them, so text stays readable on any picture. */
+.glass .card {
+  background: color-mix(in srgb, var(--surface) var(--panel-opacity, 88%), transparent);
+  backdrop-filter: blur(14px) saturate(1.1);
+}
+.glass .card .card {
+  background: color-mix(in srgb, var(--surface-2) var(--panel-opacity, 85%), transparent);
+  backdrop-filter: none;
+}
+/* Hint text a step brighter on a picture, and a soft shadow for text straight on the picture. */
+.has-bg:not(:is([data-theme='eye-saver'], [data-theme='high-contrast'])) {
+  --muted: #a5aec0;
+  --faint: #939cb0;
+}
+.has-bg:is([data-theme='eye-saver'], [data-theme='high-contrast']) {
+  --muted: #4a5263;
+  --faint: #5b6376;
+}
+/* Text that sits straight on the picture (page titles, tabs, section headings) gets its own dark
+   frosted plate, like subtitles, so it reads on any picture whatever the Dim setting. */
+.has-bg .page-head,
+.has-bg .tabs,
+.has-bg .section-head {
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  backdrop-filter: blur(12px);
+  border-color: color-mix(in srgb, var(--border) 80%, transparent);
+}
+/* An empty-state message straight on the picture gets a plate too (inside a panel it needs none). */
+.has-bg .empty {
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  border-radius: var(--radius);
+}
+.has-bg .card .empty {
+  background: none;
+  backdrop-filter: none;
+  border: 0;
+}
+.has-bg .section-title {
+  display: inline-flex;
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+/* Callouts keep their tint but on a solid panel, so the picture does not muddy them. */
+.has-bg .callout.info {
+  background: linear-gradient(var(--info-soft), var(--info-soft)), color-mix(in srgb, var(--surface) 94%, transparent);
+}
+.has-bg .callout.warn {
+  background: linear-gradient(var(--warning-soft), var(--warning-soft)), color-mix(in srgb, var(--surface) 94%, transparent);
+}
+.has-bg .callout.bad {
+  background: linear-gradient(var(--danger-soft), var(--danger-soft)), color-mix(in srgb, var(--surface) 94%, transparent);
+}
+.has-bg .callout.ok {
+  background: linear-gradient(var(--success-soft), var(--success-soft)), color-mix(in srgb, var(--surface) 94%, transparent);
+}
+.has-bg .section-head {
+  margin-bottom: 12px;
+}
+.swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+}
+.swatch.on {
+  border-color: var(--text);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text);
+}
+.swatch.custom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: conic-gradient(#e8456f, #f59e0b, #22c55e, #14b8a6, #3b82f6, #8b5cf6, #e8456f);
+  color: #fff;
+  font-weight: 800;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+.swatch.custom input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- layout */
+.app {
+  display: grid;
+  grid-template-columns: 228px 1fr;
+  grid-template-rows: 1fr 28px;
+  height: 100vh;
+  overflow: hidden;
+}
+.app.collapsed {
+  grid-template-columns: 64px 1fr;
+}
+.sidebar {
+  grid-row: 1 / span 2;
+  background: var(--bg-2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 16px 12px;
+}
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+.brand-text b {
+  display: block;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+.brand-text span {
+  color: var(--muted);
+  font-size: 11px;
+}
+.nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px 10px;
+}
+.nav-group {
+  color: var(--faint);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 14px 8px 6px;
+}
+/* Icons keep their size however long the label is ("Settings & backups" squeezed its gear). */
+.nav-item > svg {
+  flex-shrink: 0;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+}
+.nav-item:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+.nav-item.active {
+  background: var(--accent-soft);
+  color: var(--text);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.nav-item .kbd {
+  margin-left: auto;
+}
+/* Calmer sidebar (5.0.135): the Alt+ key chips show only on hover or keyboard focus (the tooltip names the key too). */
+.nav .nav-item .kbd {
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.nav .nav-item:hover .kbd,
+.nav .nav-item:focus-visible .kbd {
+  opacity: 1;
+}
+/* The "More" heading is a button that folds the less used pages. */
+.nav-group.nav-more {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: calc(100% - 16px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  text-align: left;
+}
+.nav-group.nav-more:hover {
+  color: var(--text-2);
+}
+.app.collapsed .sidebar .nav-item span,
+.app.collapsed .sidebar .nav-item .kbd {
+  display: none;
+}
+/* Sidebar rows keep one height with or without their label (the label line is taller than the icon). */
+.sidebar .nav-item {
+  height: 36px;
+}
+/* Collapsed: headings and the app name keep their space, so every icon stays exactly where it was. */
+.app.collapsed .nav-group,
+.app.collapsed .brand-text {
+  visibility: hidden;
+}
+.nav-group,
+.brand-text {
+  white-space: nowrap;
+  overflow: hidden;
+}
+.sidebar-foot {
+  flex: none;
+  padding: 10px;
+  border-top: 1px solid var(--border);
+}
+.main {
+  overflow: auto;
+  scrollbar-gutter: stable; /* the owner 2026-12-12: the page never shifts sideways when a scrollbar appears (folding sections open or shut) */
+  position: relative;
+}
+.page {
+  padding: 22px 28px 40px;
+  max-width: 1680px;
+  margin: 0 auto;
+}
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+/* Page titles, tab bars and section headings keep the same box with or without a background picture
+   (the picture only fills in the plate), so the page never shifts when a picture is chosen. */
+.page-head,
+.section-head {
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+}
+.page-head h1 {
+  font-size: 22px;
+  margin: 0;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+}
+.page-head p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+.page-head .actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.statusbar {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 14px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-2);
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.statusbar .spacer {
+  flex: 1;
+}
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  background: var(--faint);
+}
+.status-dot.ok {
+  background: var(--success);
+}
+.status-dot.busy {
+  background: var(--warning);
+}
+.status-dot.bad {
+  background: var(--danger);
+}
+
+/* ---------------------------------------------------------------- primitives */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.card.tight {
+  padding: 12px;
+}
+.card h2,
+.card h3 {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  font-weight: 650;
+}
+.card h3 {
+  font-size: 13.5px;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.card-head h2,
+.card-head h3 {
+  margin: 0;
+}
+.card-head .actions {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+.grid {
+  display: grid;
+  gap: 14px;
+}
+.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.row.wrap {
+  flex-wrap: wrap;
+}
+.row.between {
+  justify-content: space-between;
+}
+/* NumberInput suffix ("%" for percentage stats): the unit sits inside the box on the right and is not part of the value. */
+.num-suffix-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+.num-suffix-wrap > .input.has-suffix {
+  padding-right: 22px;
+}
+.num-suffix {
+  position: absolute;
+  right: 8px;
+  pointer-events: none;
+  color: var(--text-2-safe, var(--muted));
+  font-size: 12px;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.stack.tight {
+  gap: 6px;
+}
+.muted {
+  color: var(--muted);
+}
+.faint {
+  color: var(--faint);
+}
+.small {
+  font-size: 12px;
+}
+.tiny {
+  font-size: 11px;
+}
+.mono {
+  font-family: var(--mono);
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.right {
+  text-align: right;
+}
+.grow {
+  flex: 1;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sep {
+  height: 1px;
+  background: var(--border);
+  margin: 12px 0;
+}
+.pos {
+  color: var(--success);
+}
+.neg {
+  color: var(--danger);
+}
+.warn-text {
+  color: var(--warning);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s, border-color 0.12s;
+}
+.btn:hover:not(:disabled) {
+  background: var(--surface-3);
+  border-color: var(--faint);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent, #fff);
+}
+.btn.primary:hover:not(:disabled) {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+}
+.btn.danger {
+  border-color: rgba(255, 92, 92, 0.5);
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+.btn.ghost {
+  background: transparent;
+  border-color: transparent;
+}
+.btn.ghost:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+.btn.sm {
+  height: 26px;
+  padding: 0 9px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+.btn.icon {
+  width: 32px;
+  padding: 0;
+}
+.btn.sm.icon {
+  width: 26px;
+}
+.btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.input,
+.select,
+textarea.input {
+  height: 32px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-2);
+  padding: 0 10px;
+  min-width: 0;
+}
+textarea.input {
+  height: auto;
+  padding: 8px 10px;
+  resize: vertical;
+}
+.input:focus,
+.select:focus,
+textarea.input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.input.sm,
+.select.sm {
+  height: 26px;
+  font-size: 12px;
+  padding: 0 7px;
+}
+.input.invalid {
+  border-color: var(--danger);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.field > label,
+.label {
+  color: var(--muted);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  user-select: none;
+}
+.check input {
+  accent-color: var(--accent);
+  width: 15px;
+  height: 15px;
+}
+
+.seg {
+  display: inline-flex;
+  /* In a narrow panel the options wrap onto a second row instead of squeezing their labels. */
+  flex-wrap: wrap;
+  max-width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-2);
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  padding: 0 11px;
+  height: 30px;
+  cursor: pointer;
+  color: var(--text-2);
+  border-right: 1px solid var(--border);
+  white-space: nowrap;
+  flex: 1 0 auto;
+}
+.seg button:last-child {
+  border-right: 0;
+}
+.seg button.on {
+  background: var(--accent-soft);
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.seg.sm button {
+  height: 25px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.chip.on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.chip.static {
+  cursor: default;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--surface-3);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.badge.accent {
+  background: var(--accent-soft);
+  color: var(--accent-2);
+}
+.badge.ok {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.badge.warn {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.badge.bad {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.badge.info {
+  background: var(--info-soft);
+  color: var(--info);
+}
+/* 5.0.139: "Utility" fit chip: muted grey (outlined, so it stays apart from the grey "Unknown fit"). */
+.badge.muted {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--text-2);
+}
+pre.code {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin: 0;
+  overflow-x: auto;
+  white-space: pre;
+}
+details.help > summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+.kbd {
+  font-family: var(--mono);
+  font-size: 11px;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0 4px;
+  color: var(--muted);
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  border: 1px solid transparent;
+  border-bottom-color: var(--border);
+  border-radius: var(--radius);
+  padding: 0 8px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+.tabs button {
+  border: 0;
+  background: transparent;
+  padding: 9px 14px;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+.tabs button:hover {
+  color: var(--text);
+}
+.tabs button.on {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+.callout {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 12.5px;
+}
+.callout svg {
+  flex: none;
+  margin-top: 1px;
+}
+.callout.info {
+  border-color: rgba(124, 116, 255, 0.35);
+  background: var(--info-soft);
+}
+.callout.warn {
+  border-color: rgba(242, 179, 74, 0.4);
+  background: var(--warning-soft);
+}
+.callout.bad {
+  border-color: rgba(255, 92, 92, 0.4);
+  background: var(--danger-soft);
+}
+.callout.ok {
+  border-color: rgba(57, 201, 138, 0.4);
+  background: var(--success-soft);
+}
+
+table.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.tbl th {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+.tbl td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.tbl tr:hover td {
+  background: var(--surface-2);
+}
+.tbl tr.sel td {
+  background: var(--accent-soft);
+}
+.tbl th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+.tbl td.num,
+.tbl th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  text-align: center;
+  padding: 44px 20px;
+  color: var(--muted);
+}
+.empty svg {
+  color: var(--faint);
+  margin-bottom: 8px;
+}
+.empty h3 {
+  color: var(--text);
+  margin: 6px 0;
+  font-size: 15px;
+}
+.empty p {
+  max-width: 520px;
+  margin: 0 auto 14px;
+}
+
+.progress {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.progress > div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--info));
+  transition: width 0.2s;
+}
+.bar {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.bar > div {
+  height: 100%;
+  background: var(--accent);
+}
+
+/* ---------------------------------------------------------------- overlays */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 6, 10, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 20px;
+  animation: fade 0.12s ease-out;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  width: min(720px, 100%);
+  max-height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+}
+.modal.wide {
+  width: min(1100px, 100%);
+}
+.modal.narrow {
+  width: min(460px, 100%);
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-head h2 {
+  margin: 0;
+  font-size: 16px;
+}
+.modal-head .btn {
+  margin-left: auto;
+}
+.modal-body {
+  padding: 16px 18px;
+  overflow: auto;
+}
+/* Inside a dialog the header row stuck 16px down (the padding), with rows showing above it (Equip in game, 5.0.54). */
+.modal-body .tbl th {
+  position: static;
+}
+.modal-foot {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 12px 18px;
+  border-top: 1px solid var(--border);
+}
+.modal.wide:has(.showcase-toolbar) {
+  width: min(1240px, 100%);
+}
+.showcase-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+.showcase-toolbar .seg {
+  flex-wrap: nowrap;
+  border: 0;
+}
+.showcase-toolbar .btn,
+.showcase-toolbar .seg button,
+.showcase-toolbar label {
+  height: 30px;
+  min-height: 30px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.showcase-toolbar .seg button {
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.showcase-toolbar .seg button.on {
+  box-shadow: inset 0 0 0 1px var(--border), inset 0 -2px 0 var(--accent);
+}
+.showcase-toolbar label {
+  display: inline-flex;
+  align-items: center;
+}
+.showcase-toolbar label + button {
+  margin-left: auto;
+}
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(560px, 96vw);
+  background: var(--surface);
+  border-left: 1px solid var(--border-strong);
+  box-shadow: var(--shadow);
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  animation: slidein 0.15s ease-out;
+}
+@keyframes slidein {
+  from {
+    transform: translateX(30px);
+    opacity: 0;
+  }
+}
+.toasts {
+  position: fixed;
+  right: 18px;
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 60;
+}
+.toast {
+  min-width: 260px;
+  max-width: 420px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: var(--surface-3);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  animation: slidein 0.15s ease-out;
+}
+.toast .toast-action {
+  margin-left: auto;
+  flex: none;
+}
+.toast.success {
+  border-color: var(--success);
+}
+.toast.warning {
+  border-color: var(--warning);
+}
+.toast.error {
+  border-color: var(--danger);
+}
+.tip {
+  position: relative;
+  display: inline-flex;
+}
+/* Class icons are white glyphs: darken them on light backgrounds. */
+:root:is([data-theme='eye-saver'], [data-theme='high-contrast']) .class-icon {
+  filter: brightness(0.25);
+}
+[data-theme='eye-saver'] .class-icon {
+  filter: brightness(0.2) drop-shadow(0.45px 0 currentColor) drop-shadow(-0.45px 0 currentColor);
+}
+.eye-saver-faction {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: #785027;
+  vertical-align: middle;
+}
+.eye-saver-faction::before {
+  content: '';
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  mask: var(--faction-art) center / contain no-repeat luminance,
+    var(--faction-art) center / contain no-repeat luminance,
+    var(--faction-art) center / contain no-repeat luminance;
+}
+/* Grade text and the tier stripe are drawn together, including on mixed artwork surfaces. */
+.grade-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15em;
+  flex: none;
+  vertical-align: middle;
+  white-space: nowrap;
+  line-height: 1;
+  font-weight: 750;
+  color: var(--grade-on-dark);
+}
+:is([data-theme='eye-saver'], [data-theme='high-contrast']) .grade-mark {
+  color: var(--grade-on-light);
+}
+.top-build-info .grade-mark,
+:is([data-theme='eye-saver'], [data-theme='high-contrast']) .top-build-info .grade-mark {
+  color: var(--grade-on-dark);
+}
+/* Characters list grades sit over portrait art. Keep a steady surface behind the mark. */
+.char-row-rank .grade-mark {
+  background: var(--surface-3);
+  padding-inline: 2px;
+}
+.grade-mark::before {
+  content: '';
+  height: 0.9em;
+  border-inline-start: 2px solid currentColor;
+  margin-inline-end: 0.25em;
+}
+.grade-mark:is([data-grade='zero'], [data-grade='wtf'])::before {
+  border-inline-start: 4px double currentColor;
+}
+.grade-mark-mod {
+  min-inline-size: 0.7em;
+  font-size: 0.86em;
+}
+.grade-mark[data-grade='zero'] { --grade-on-dark: #FFEAB0; --grade-on-light: #594019; }
+.grade-mark[data-grade='wtf'] { --grade-on-dark: #F4C8FF; --grade-on-light: #51215F; }
+.grade-mark[data-grade='sss'] { --grade-on-dark: #FFDDB0; --grade-on-light: #702F28; }
+.grade-mark[data-grade='ss'] { --grade-on-dark: #EBCFFF; --grade-on-light: #47327E; }
+.grade-mark[data-grade='s'] { --grade-on-dark: #BEEBFF; --grade-on-light: #1A426B; }
+.grade-mark[data-grade='a'] { --grade-on-dark: #CFF3B7; --grade-on-light: #264F35; }
+.grade-mark[data-grade='b'] { --grade-on-dark: #BCEDE5; --grade-on-light: #174C49; }
+.grade-mark[data-grade='c'] { --grade-on-dark: #DFE6FF; --grade-on-light: #3C4968; }
+.grade-mark[data-grade='d'] { --grade-on-dark: #FFE0AA; --grade-on-light: #59401F; }
+.grade-mark[data-grade='e'] { --grade-on-dark: #F5DFCF; --grade-on-light: #534031; }
+.grade-mark[data-grade='f'] { --grade-on-dark: #F7D5D0; --grade-on-light: #633C39; }
+
+/* Tooltips are rendered on <body> (see Tip in common.tsx) and placed inside the window. */
+.tip-body.floating {
+  display: block;
+  pointer-events: none;
+  background: var(--surface-3);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  padding: 7px 9px;
+  border-radius: 7px;
+  width: max-content;
+  max-width: 320px;
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.4;
+  box-shadow: var(--shadow);
+  z-index: 90;
+  white-space: normal;
+}
+
+/* ---------------------------------------------------------------- game visuals */
+.rarity-uncommon {
+  --r: var(--uncommon);
+  --r-text: var(--r-text-uncommon);
+}
+.rarity-rare {
+  --r: var(--rare);
+  --r-text: var(--r-text-rare);
+}
+.rarity-legendary {
+  --r: var(--legendary);
+  --r-text: var(--r-text-legendary);
+}
+.attr-passion {
+  --a: var(--passion);
+}
+.attr-order {
+  --a: var(--order);
+}
+.attr-justice {
+  --a: var(--justice);
+}
+.attr-void {
+  --a: var(--void);
+}
+.attr-instinct {
+  --a: var(--instinct);
+}
+.attr-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--a);
+  display: inline-block;
+  box-shadow: 0 0 8px var(--a);
+}
+.slot-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--text-2);
+}
+.slot-badge .numeral {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 5px;
+  background: var(--surface-3);
+  border: 1px solid var(--border-strong);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 11px;
+  color: var(--text);
+}
+.set-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+.set-badge .sigil {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.3px;
+}
+
+.avatar {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  flex: none;
+  background: var(--surface-3);
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.set-badge img.sigil-img {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+.partner-avatar {
+  border: 2px solid var(--border-strong);
+}
+.partner-avatar.rarity-p5 {
+  border-color: #e0a63c;
+}
+.partner-avatar.rarity-p4 {
+  border-color: #9b7cf0;
+}
+.partner-avatar.rarity-p3 {
+  border-color: #4c9be8;
+}
+.partner-avatar .mono-fallback {
+  background: color-mix(in srgb, var(--surface-3) 70%, var(--accent) 30%);
+}
+.set-bonus-strip {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+  max-height: 58vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.partner-tile {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+}
+.partner-tile.current {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+.partner-passive {
+  margin-top: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.chip .partner-avatar {
+  border-width: 1px;
+  border-radius: 5px !important;
+}
+.piece-img {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.piece-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.piece-img .sigil {
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #fff;
+}
+.avatar .mono-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 750;
+  color: #fff;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* fragment cards */
+.frag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(212px, 1fr));
+  gap: 10px;
+}
+.frag {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 11px 9px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 168px;
+  transition: border-color 0.12s, transform 0.12s;
+  box-shadow: inset 0 3px 0 var(--r);
+}
+.frag:hover {
+  border-color: var(--border-strong);
+}
+.frag.selected {
+  border-color: var(--accent);
+  background: linear-gradient(0deg, var(--accent-soft), var(--accent-soft)), var(--surface);
+}
+.frag-top {
+  display: flex;
+  flex-wrap: wrap; /* a long grade ("WTF+") moves the roll badge to a second line instead of out of the card */
+  align-items: center;
+  gap: 4px 6px;
+}
+.frag-top .flags {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+  color: var(--muted);
+}
+.frag-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 650;
+}
+.frag-main .lvl {
+  font-size: 11.5px;
+  color: var(--r);
+  font-weight: 700;
+}
+.frag-subs {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 8px;
+  row-gap: 1px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.frag-subs .v {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.frag-subs .hi {
+  color: var(--text);
+  font-weight: 600;
+}
+.frag-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.frag-foot .score {
+  margin-left: auto;
+}
+/* 5.0.138: cards in a row are equally tall (grid items stretch; the footer is pinned to the bottom and may wrap). */
+.frag-grid {
+  align-items: stretch;
+}
+.frag-grid > .frag,
+.inventory-scroll .frag:not(.compact) {
+  height: 100%;
+}
+.frag:not(.compact) .frag-foot {
+  flex-wrap: wrap;
+  row-gap: 4px;
+  margin-top: auto;
+}
+/* Crit Value chip in the card footer (quiet; not focusable, the title has the explanation). */
+.frag-cv {
+  margin-left: auto;
+  padding: 0 5px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+/* Piece potential (0-100): average after the remaining upgrades, then the best case. */
+.pot {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pot b {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--surface-3);
+  color: var(--text-2);
+}
+.pot-high b {
+  background: color-mix(in srgb, var(--legendary) 20%, transparent);
+  color: var(--legendary);
+}
+.pot-good b {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.pot-low b {
+  color: var(--text-2-safe);
+}
+.pot-max {
+  color: var(--text-2-safe);
+  font-size: 11px;
+}
+.rolls {
+  font-size: 11px;
+  color: var(--text-2-safe);
+  margin-left: 3px;
+}
+
+/* character cards */
+.char-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
+  gap: 12px;
+}
+.char-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.12s, transform 0.12s;
+}
+.char-card:hover {
+  border-color: var(--a, var(--border-strong));
+  transform: translateY(-1px);
+}
+.char-card .portrait {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+}
+.char-card .portrait-wrap {
+  position: relative;
+}
+/* Filled slots, bottom-left of the portrait just above the name and attribute. */
+.char-card .gear-count {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  background: rgba(10, 12, 18, 0.72);
+  color: #fff;
+  border-color: transparent;
+}
+.char-card .portrait.avatar {
+  aspect-ratio: 1 / 1;
+}
+
+/* Wide bust portraits (transparent art) on an attribute-coloured backdrop. */
+.wide-portrait {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--a, var(--accent)) 42%, transparent), transparent 72%),
+    linear-gradient(180deg, color-mix(in srgb, var(--a, var(--accent)) 18%, var(--surface-2)), var(--surface-2));
+}
+.wide-portrait > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.wide-portrait > .avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+.partner-banner {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-3);
+}
+.partner-banner > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  display: block;
+}
+.char-card .info {
+  padding: 9px 11px 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.char-card .info-text {
+  flex: 1;
+  min-width: 0;
+}
+.char-card .name {
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.char-card .meta {
+  color: var(--muted);
+  font-size: 11.5px;
+  margin-top: 2px;
+  /* Stars, class icon and class name centred on one line at every display scale (the owner, 1080p, 2026-11-12). */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1;
+  white-space: nowrap;
+  min-width: 0;
+}
+.char-card .meta .stars {
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+.char-card .corner {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+  pointer-events: none;
+}
+.char-card .corner .badge {
+  background: rgba(10, 12, 18, 0.72);
+  color: #fff;
+}
+.char-card.unowned .portrait {
+  filter: grayscale(0.7) brightness(0.75);
+}
+.stars {
+  color: var(--legendary);
+  letter-spacing: -1px;
+  font-size: 11px;
+}
+
+/* build slot panel */
+.slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+/* The grid follows the width it gets, not the window: three fragment cards need about 540 px. */
+.slots-wrap {
+  container-type: inline-size;
+}
+/* Narrow fragment cards (under about 220 px) show only the slot numeral; the name is in its tooltip. */
+@container (max-width: 680px) {
+  .frag-top .slot-name {
+    display: none;
+  }
+}
+@container (max-width: 540px) {
+  .slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 340px) {
+  .slots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Character page: build and stats side by side only when both get enough room. */
+.char-build-layout {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+@media (max-width: 1280px) {
+  .char-build-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.slot-cell {
+  position: relative;
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  padding: 9px 10px;
+  min-height: 132px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: var(--surface-2);
+}
+/* Tag on a slot whose piece differs (from the current build, or between two compared builds). */
+.slot-change-tag {
+  position: absolute;
+  top: -8px;
+  right: 10px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--warning);
+  color: #1a1306;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  /* The tag comes before the (positioned) piece card, so it must be lifted above it. */
+  z-index: 2;
+}
+.slot-cell:hover {
+  border-color: var(--accent);
+}
+.slot-cell.filled {
+  border-style: solid;
+  border-color: var(--border);
+  background: var(--surface);
+  box-shadow: inset 0 3px 0 var(--r);
+}
+.slot-cell .empty-slot {
+  margin: auto;
+  color: var(--faint);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.stat-table td:first-child {
+  color: var(--text-2);
+}
+.stat-row-sub td {
+  color: var(--muted);
+  font-size: 11.5px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+.result {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.result.best {
+  border-color: rgba(57, 201, 138, 0.55);
+}
+.result-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.result-rank {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 750;
+  background: var(--surface-3);
+  flex: none;
+}
+.result.best .result-rank {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.result-body {
+  border-top: 1px solid var(--border);
+  padding: 12px;
+  background: var(--bg-2);
+}
+.kv {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  font-size: 12.5px;
+}
+.kv > :nth-child(odd) {
+  color: var(--muted);
+}
+.mini-frag {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 8px;
+  background: var(--surface);
+  font-size: 11.5px;
+  box-shadow: inset 0 2px 0 var(--r);
+}
+
+.palette {
+  width: min(560px, 100%);
+  align-self: flex-start;
+  margin-top: 12vh;
+}
+.palette input {
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  padding: 0 16px;
+  font-size: 15px;
+  outline: none;
+}
+.palette-list {
+  max-height: 50vh;
+  overflow: auto;
+  padding: 6px;
+}
+.palette-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.palette-item.on,
+.palette-item:hover {
+  background: var(--accent-soft);
+}
+/* Quick Search row icons match the sidebar's (the owner 2026-12-13). */
+.palette-icon {
+  width: 22px;
+  flex: none;
+  display: inline-flex;
+  justify-content: center;
+  color: var(--muted);
+}
+.palette-item.on .palette-icon {
+  color: var(--accent-2);
+}
+
+@media (max-width: 1250px) {
+  .cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 64px 1fr;
+  }
+  .sidebar .nav-item span,
+  .sidebar .nav-item .kbd {
+    display: none;
+  }
+  .nav-group,
+  .brand-text {
+    visibility: hidden;
+  }
+  .cols-2,
+  .cols-3,
+  .cols-4 {
+    grid-template-columns: 1fr;
+  }
+  .page {
+    padding: 16px;
+  }
+}
+
+/* ---------------------------------------------------------------- dashboard */
+.top-builds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.top-build {
+  position: relative;
+  height: 380px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.12s, transform 0.12s;
+}
+.top-build:hover {
+  border-color: var(--a, var(--border-strong));
+  transform: translateY(-2px);
+}
+.top-build-art {
+  position: absolute;
+  inset: 0;
+}
+.top-build-place {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 13px;
+  color: #fff;
+  background: color-mix(in srgb, var(--a, var(--accent)) 70%, #0b0d12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+/* Partner in a diagonal slash at the bottom right, above the Optimize button, with an attribute-coloured edge. */
+.top-build-optimize { position: absolute; bottom: 12px; right: 12px; z-index: 2; }
+.top-build-info .top-build-next { padding-right: 84px; }
+.top-build-info > .row:nth-child(3) { padding-right: 84px; }
+.top-build-partner {
+  position: absolute;
+  right: 0;
+  bottom: 52px;
+  width: 36%;
+  height: 64px;
+  z-index: 1;
+  background: var(--a, var(--accent));
+  clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%);
+}
+.top-build-partner .partner-banner {
+  position: absolute;
+  inset: 0 0 0 6px;
+  clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%);
+}
+.top-build-partner-name {
+  position: absolute;
+  right: 6px;
+  bottom: 3px;
+  font-size: 10px;
+  font-weight: 650;
+  color: #fff;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(8, 10, 14, 0.62);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+.top-build-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 44px 12px 12px;
+  color: #fff;
+  background: linear-gradient(180deg, transparent, rgba(8, 10, 14, 0.82) 40%, rgba(8, 10, 14, 0.94));
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.top-build-info .tiny.muted,
+.top-build-info .small {
+  color: rgba(255, 255, 255, 0.78);
+}
+.top-build-name {
+  font-size: 19px;
+}
+.dash-char {
+  cursor: pointer;
+  padding: 5px 6px;
+  border-radius: 8px;
+}
+.dash-char:hover {
+  background: var(--surface-2);
+}
+.set-slot-table td,
+.set-slot-table th {
+  padding: 5px 7px;
+}
+@media (max-width: 1100px) {
+  .top-build {
+    height: 320px;
+  }
+}
+/* Optimizer / build slot cards: level top right; set name (scrolls on hover) with RQ and rank stacked beside it. */
+.slot-level {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--r);
+  flex: none;
+}
+.slot-set-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.slot-quality {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex: none;
+}
+.marquee {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.marquee-inner {
+  display: inline-block;
+}
+.marquee.scrolling {
+  text-overflow: clip;
+}
+.marquee.scrolling > .marquee-inner {
+  animation: marquee-scroll var(--dur, 3s) ease-in-out 0.3s infinite alternate;
+}
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--shift, 0));
+  }
+}
+/* Ego Manifestation */
+.ego-badge {
+  background: color-mix(in srgb, var(--legendary) 28%, var(--surface-2));
+  color: var(--text);
+  font-weight: 700;
+}
+.char-card .corner .ego-badge {
+  background: rgba(150, 95, 10, 0.85);
+  color: #fff;
+}
+.ego-row {
+  padding: 5px 8px;
+  border-left: 3px solid transparent;
+  border-radius: 4px;
+}
+.ego-row.unlocked {
+  border-left-color: var(--legendary);
+  background: color-mix(in srgb, var(--legendary) 8%, transparent);
+}
+/* Build rank +/- */
+.build-rank-flag {
+  font-weight: 800;
+  font-size: 11px;
+  color: var(--warning);
+  margin-left: 2px;
+}
+/* Character cards: the build rank sits at the right of the name box, its percentage underneath. */
+.char-card .info-rank {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.15;
+}
+/* Teams page: roster grid and recommended team rows. */
+.roster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+  gap: 6px;
+}
+.roster-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 3px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-2);
+  color: var(--text-2);
+  cursor: pointer;
+  opacity: 0.45;
+  filter: grayscale(0.8);
+  min-width: 0;
+}
+.roster-cell.on {
+  opacity: 1;
+  filter: none;
+  border-color: var(--accent);
+  color: var(--text);
+}
+.roster-cell .tiny {
+  max-width: 100%;
+}
+.team-pick {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-2);
+}
+.team-pick.missing {
+  border-style: dashed;
+}
+.team-members {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 8px;
+  width: 100%;
+}
+.team-member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  flex: 1 1 0;
+  min-width: 76px;
+  max-width: 140px;
+  align-self: flex-start;
+}
+.team-member-face {
+  position: relative;
+  display: inline-flex;
+}
+.team-member-attr {
+  position: absolute;
+  left: -6px;
+  bottom: -4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+}
+.team-member-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+  max-width: 100%;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.team-member.absent {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+/* Partners: copies waiting for Apply. */
+.pending-bar {
+  position: sticky;
+  bottom: 12px;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+.pending-bar > span {
+  flex: 1;
+}
+
+/* Review lists: about ten rows on a normal window, fewer on a small one; the header stays visible. */
+.scroll-table {
+  max-height: clamp(220px, 48vh, 460px);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.scroll-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface);
+}
+
+/* Optimizer layout (rows, control column, narrow bar): see laneA.css. */
+
+/* Team recommender: role tag under each member, grid of weaknesses, empty slots. */
+.team-member .role-tags {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+}
+.team-member .role-tag {
+  font-size: 12px;
+  line-height: 1.25;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.team-member .role-tag.main {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.team-grid {
+  display: grid;
+  gap: 10px;
+  overflow: auto;
+  max-height: min(78vh, 1100px);
+  align-items: start;
+}
+.team-grid-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 650;
+  padding: 2px 4px;
+}
+.team-pick.compact {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 12px 10px;
+}
+.team-pick.empty-slot {
+  min-height: 96px;
+  border-style: dashed;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+/* Lock a team (the owner, 2026-10-29): kept by New teams and later searches. */
+.team-pick { position: relative; }
+.team-pick.locked { border-color: var(--accent); }
+.team-lock {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 3px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  opacity: 0.6;
+}
+.team-lock:hover, .team-lock:focus-visible, .team-pick.locked .team-lock { opacity: 1; color: var(--accent); }
+
+/* Inventory: "Potential for" on unequipped pieces. */
+.frag-foot .potential-for-btn {
+  padding: 1px 7px;
+  gap: 3px;
+  font-size: 11.5px;
+}
+.fit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 6px;
+  max-width: 300px;
+}
+.fit-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* Optimizer: "Never take from" picker, a compact roster grid. */
+.protect-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+/* Optimizer start: pick a character. */
+.pick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+}
+.pick-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px 8px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  max-width: 100%;
+  transition: border-color 0.12s, transform 0.12s, background 0.12s;
+}
+.pick-tile > span {
+  max-width: 100%;
+}
+.pick-tile:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+.pick-tile.unowned {
+  opacity: 0.55;
+}
+.pick-tile.unowned:hover {
+  opacity: 1;
+}
+
+/* Persistent "running as administrator" badge (sidebar). */
+.nav-item.admin-badge {
+  color: var(--warning);
+  background: var(--warning-soft);
+  cursor: default;
+}
+.nav-item.admin-badge:hover {
+  color: var(--warning);
+  background: var(--warning-soft);
+}
+
+/* A filled build slot: Inventory's piece card, with the optimizer's "Swap in" tag above it. */
+.slot-card {
+  position: relative;
+  border-radius: 10px;
+  min-width: 0;
+}
+.slot-card > .frag {
+  height: 100%;
+}
+.slot-card-potential {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+}
+
+/* Teams: enemy weakness on the left, "Find best teams for" on the right. */
+.team-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+}
+@media (max-width: 900px) {
+  .team-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Character picture with a small "use your own picture" button in its corner (PortraitPicker). */
+.portrait-picker {
+  position: relative;
+  display: inline-block;
+  flex: none;
+}
+.portrait-picker.showcase-preview {
+  display: block;
+}
+.portrait-picker-buttons {
+  position: absolute;
+  display: flex;
+  gap: 3px;
+  right: -4px;
+  bottom: -4px;
+}
+.portrait-picker.top-right .portrait-picker-buttons {
+  top: 8px;
+  right: 8px;
+  bottom: auto;
+}
+/* Same small rounded square as the lock and star buttons on a card (the owner, 2026-11-27: circles were not working). */
+.portrait-picker-btn {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: rgba(10, 12, 18, 0.55);
+  border: 1px solid var(--border-strong);
+  box-shadow: none;
+  cursor: pointer;
+}
+.portrait-picker-btn svg { display: block; flex: none; margin: 0; }
+.portrait-picker-btn:hover {
+  opacity: 1;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* On a Characters card: a small box at the bottom right of the portrait (not stretched over it). */
+.portrait-picker-buttons.pp-corner {
+  top: auto;
+  left: auto;
+  right: 8px;
+  bottom: 6px;
+  width: auto;
+  height: auto;
+}
+/* On the List view's showcase: bottom right of the tall portrait, just above the partner card. */
+.portrait-picker-buttons.pp-corner.on-showcase {
+  top: auto;
+  bottom: auto;
+  right: auto;
+  left: calc(30.5% - 54px);
+  top: calc(73% - 30px);
+}
+.char-list-imgwrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+/* ---------------------------------------------------------------- characters: list view (Fribbels-style) */
+.char-list-view {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+/* The list view uses the whole window width; the showcase scales to the window height. */
+.page.wide {
+  max-width: none;
+}
+/* The priority list: a small order toolbar above it (Move to top / up / down / bottom). */
+.char-list-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.char-list-order {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.char-list-order .tiny {
+  margin-right: auto;
+  padding-left: 2px;
+}
+.char-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: calc(100vh - 226px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.char-row {
+  position: relative;
+  height: 56px;
+  flex: none;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  background: var(--surface);
+}
+.char-row:hover {
+  border-color: var(--border-strong);
+}
+.char-row.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* Rows are dragged with the pointer: no text selection, and a line where the row will land. */
+.char-row {
+  user-select: none;
+  touch-action: none;
+}
+/* The drop line is a bar above the row's art (an inset shadow would be painted under the art). */
+.char-row.drop-before::after,
+.char-row.drop-after::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  /* Above the lifted row (z-index 10), so the line stays visible while dragging. */
+  z-index: 11;
+  pointer-events: none;
+}
+.char-row.drop-before::after {
+  top: 0;
+}
+.char-row.drop-after::after {
+  bottom: 0;
+}
+/* The dragged row is lifted and follows the pointer. */
+.char-row.dragging {
+  opacity: 0.92;
+  z-index: 10;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  outline: 2px solid var(--accent);
+  cursor: grabbing;
+}
+.order-num {
+  width: 44px;
+  text-align: center;
+  padding: 2px 4px;
+}
+.char-row.unowned .char-row-art {
+  filter: grayscale(0.7) brightness(0.75);
+}
+.char-row-art.wide-portrait {
+  position: absolute;
+  inset: 0 0 0 30%;
+  width: auto;
+  height: 100%;
+}
+.char-row-art.wide-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.char-row-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--surface) 30%, transparent 75%);
+  pointer-events: none;
+}
+.char-row-grip,
+.char-row-text,
+.char-row-partner {
+  position: relative;
+}
+.char-row-grip {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--faint);
+  font-size: 12px;
+  min-width: 34px;
+  cursor: grab;
+}
+.char-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.char-row-text .small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+}
+.char-row-partner {
+  margin-left: auto;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+.char-list-showcase {
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+.char-list-image {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 240px);
+  display: block;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.char-list-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+}
+@media (max-width: 1200px) {
+  .char-list-view {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+  .char-list-controls {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    position: static;
+  }
+}
+
+/* Build lock button: amber when locked. */
+.lock-build.on {
+  color: var(--warning);
+}
+
+/* List view: the controls are a toolbar above the showcase, so the showcase gets the full width. */
+.char-list-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.char-list-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.toolbar-spacer {
+  flex: 1 1 8px;
+}
+.toolbar-picture {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 8px);
+  background: var(--panel, transparent);
+}
+.toolbar-label {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+  padding-right: 2px;
+}
+
+/* Characters → Goals (grades, next steps, Optimize roster) */
+.goal-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.goal-ladder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.goal-step {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.goal-title {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+.goal-table-wrap,
+.table-scroll {
+  overflow-x: auto;
+}
+.goal-table {
+  table-layout: auto;
+}
+.goal-table td {
+  vertical-align: top;
+  line-height: 1.4;
+}
+.goal-table td > .row,
+.goal-table td > .build-rank {
+  min-height: 28px;
+}
+.goal-row {
+  cursor: pointer;
+}
+.goal-num {
+  width: 28px;
+}
+.goal-name {
+  gap: 8px;
+  min-width: 140px;
+  max-width: 220px;
+  flex-wrap: nowrap;
+}
+.goal-next {
+  min-width: 220px;
+  max-width: 360px;
+}
+.goal-issues {
+  min-width: 180px;
+  max-width: 340px;
+  color: var(--muted);
+}
+.goal-table th {
+  white-space: nowrap;
+}
+
+/* A piece's grade for the character in view, with its "+" (pieceRating.ts). */
+.rank-badge-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  flex: none;
+}
+
+
+/* Characters → List: a locked build shows a small lock after the E level (the lock button is in the toolbar). */
+.char-row-locked {
+  display: inline-flex;
+  align-items: center;
+  color: var(--warning);
+  margin-left: 4px;
+}
+
+/* "Working" feedback (Optimize roster): a spinner and a moving stripe on the progress bar. */
+.spinner {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.progress.working > div {
+  /* A light stripe sliding over the bar's own accent gradient. */
+  background-image: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.35) 50%, transparent 100%), linear-gradient(90deg, var(--accent), var(--info));
+  background-size: 120px 100%, 100% 100%;
+  background-repeat: no-repeat;
+  animation: working-stripe 1.2s linear infinite;
+}
+@keyframes working-stripe {
+  from {
+    background-position: -120px 0, 0 0;
+  }
+  to {
+    background-position: calc(100% + 120px) 0, 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Optimize roster: which characters take part. */
+.roster-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 2px;
+}
+.roster-pick {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  opacity: 0.6;
+}
+.roster-pick.on {
+  opacity: 1;
+  border-color: var(--accent);
+}
+.roster-pick.disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+:is([data-theme='eye-saver'], [data-theme='high-contrast']) .build-rank-flag { color: var(--warning-text); }
+:is([data-theme='eye-saver'], [data-theme='high-contrast']) .top-build-info {
+  color: var(--overlay-text);
+  background: linear-gradient(180deg, transparent, rgb(8 10 14 / 0.91) 34%, rgb(8 10 14 / 0.97));
+}
+:is([data-theme='eye-saver'], [data-theme='high-contrast']) .top-build-info :is(.small, .tiny.muted, .num) { color: var(--overlay-muted); }
+:is([data-theme='eye-saver'], [data-theme='high-contrast']) .top-build-info :is(.stars, .build-rank-flag) { color: var(--overlay-gold); }
+:is([data-theme='eye-saver'], [data-theme='high-contrast']) .top-build-info .dash-delta.up { color: var(--overlay-positive); }
+:is([data-theme='eye-saver'], [data-theme='high-contrast']) .top-build-info .dash-delta.down { color: var(--overlay-negative); }
+:root:is([data-theme='eye-saver'], [data-theme='high-contrast']) .top-build-info .class-icon { filter: none; }
+
+:is([data-theme='eye-saver'], [data-theme='high-contrast']) .rtile b.num,
+:is([data-theme='eye-saver'], [data-theme='high-contrast']) .relic-line b.num,
+:is([data-theme='eye-saver'], [data-theme='high-contrast']) .rpanel b.num { color: var(--value-red); }
+:is([data-theme='eye-saver'], [data-theme='high-contrast']) .badge.bis { color: var(--r-text-legendary); background: var(--warning-soft); }
+:is([data-theme='eye-saver'], [data-theme='high-contrast']) :is(.rtile-card.rtile-overlay, .popover-panel) { box-shadow: var(--shadow); }
+
+/* Game data page: values the player can correct; edited ones stand out (accent, dotted underline). */
+.btn.editable-value {
+  padding: 1px 6px;
+  min-height: 0;
+  font-variant-numeric: tabular-nums;
+  border-bottom: 1px dashed var(--border-strong);
+  border-radius: 4px;
+}
+.btn.editable-value.edited {
+  color: var(--accent);
+  font-weight: 700;
+  border-bottom-color: var(--accent);
+}
+
+/* Profiles page: one card per game account, plus the "Add Account" card. */
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 140px;
+}
+.profile-card.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+.profile-card.add {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-style: dashed;
+  cursor: pointer;
+  color: var(--text-2);
+  font: inherit;
+}
+.profile-card.add:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.statusbar-profile {
+  padding: 0 6px;
+  min-height: 0;
+  gap: 4px;
+}
+/* The edit box sits exactly where the value was: same height, no extra padding. */
+.input.editable-input {
+  height: 24px;
+  min-height: 0;
+  padding: 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* "Keep upgrading?" overlay window (index.html?overlay=1), 380x170, on top of the game. */
+.overlay-window,
+.overlay-window body {
+  background: #0d0f14;
+  overflow: hidden;
+}
+.upgrade-overlay {
+  height: 100vh;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  user-select: none;
+}
+.overlay-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.overlay-name {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.overlay-advice {
+  margin-left: auto;
+  height: 24px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.overlay-title {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.overlay-line {
+  color: var(--text-2);
+  line-height: 1.35;
+}
+.overlay-change {
+  color: var(--accent);
+  font-weight: 600;
+}
+.overlay-note {
+  color: var(--faint);
+  font-size: 11px;
+}
+/* A change was seen and is being confirmed. */
+.upgrade-overlay.reading .overlay-title,
+.upgrade-overlay.reading .overlay-line,
+.upgrade-overlay.reading .overlay-advice {
+  opacity: 0.55;
+}
+/* Sidebar: "Keep upgrading?" is watching the game. */
+.nav-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 6px var(--success);
+  margin-left: 6px;
+  flex: none;
+}
+.overlay-grade {
+  display: inline-block;
+  min-width: 30px;
+  margin-right: 8px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 800;
+  text-align: center;
+}
+.upgrade-overlay {
+  cursor: move;
+}
+.upgrade-overlay.compact {
+  flex-direction: row;
+  align-items: center;
+  padding: 6px 10px;
+}
+.overlay-one {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Overlay layout (5.0.67): the page's start-up layout centred everything and left the top left empty. */
+.overlay-window body,
+.overlay-window #root {
+  display: block;
+  text-align: left;
+  margin: 0;
+}
+.upgrade-overlay {
+  align-items: stretch;
+  text-align: left;
+}
+.overlay-head {
+  align-items: flex-start;
+  gap: 10px;
+}
+.overlay-head-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.overlay-head .overlay-grade {
+  min-width: 44px;
+  height: 44px;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+.overlay-grade.none {
+  color: var(--faint);
+  background: var(--surface-2);
+}
+.overlay-head .overlay-advice {
+  margin-left: 0;
+  height: 22px;
+  font-size: 12px;
+}
+.overlay-scan {
+  flex: none;
+  cursor: pointer;
+}
+.upgrade-overlay.compact .overlay-advice {
+  margin-left: 0;
+  flex: none;
+}
+.overlay-head .overlay-title {
+  white-space: normal;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Approved bug pass, 5.0.70: keep content accessible at the minimum window size. */
+::-webkit-scrollbar-corner { background: transparent; }
+.goal-table-wrap, .goal-table-wrap + *, .stack { min-width: 0; }
+.goal-table { min-width: 880px; }
+.roster-pick-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.roster-pick .ellipsis { white-space: normal; overflow: visible; }
+.character-source { overflow-wrap: anywhere; line-height: 1.6; }
+.character-source a { display: inline; }
+.set-slot-table th.num .slot-badge { justify-content: flex-end; }
+.assessment-table-wrap { max-height: min(48vh, 520px); overflow: auto; }
+.assess-tools { margin-top: 16px; }
+.assess-tools > h2 { margin-bottom: 8px; }
+.assess-tool-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  align-items: start;
+  gap: 12px;
+}
+.assessment-table-wrap table { min-width: 1060px; }
+.assessment-table-wrap td:nth-child(2) { min-width: 190px; }
+.assessment-table-wrap td:nth-child(3) { white-space: normal !important; min-width: 180px; }
+.backup-table-wrap { min-width: 0; }
+.backup-table-wrap table { min-width: 0; width: 100%; }
+.backup-description { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.backup-description .badge { flex: none; }
+.opt-config-col { min-width: 0; }
+.opt-config-col .check, .opt-config-col label { min-width: 0; overflow-wrap: anywhere; }
+.inventory-page { height: 100%; display: flex; flex-direction: column; min-height: 580px; }
+.inventory-page > :not(.inventory-scroll):not(.inventory-table-card):not(.overlay) { flex-shrink: 0; }
+.inventory-scroll { flex: 1; min-height: 160px; overflow: auto; }
+.inventory-table-card { flex: 1; min-height: 200px; display: flex; flex-direction: column; overflow-x: auto; }
+/* 5.0.138: the real minimum width (the sum of the chosen columns) is set inline on both, so the header and the rows scroll together inside the card. */
+.inventory-table-card [data-testid='inv-table-head'] { flex: none; min-width: 1300px; }
+.inventory-table-card [data-testid='inv-table'] { min-width: 1300px; overflow-x: visible; }
+:is([data-theme='eye-saver'], [data-theme='high-contrast']) .attr-icon { background: #171a22; border-radius: 50%; padding: 2px; box-sizing: content-box; }
+@media (max-width: 1200px) {
+  .top-build-partner { display: none; }
+  .top-build-name { font-size: 16px; }
+  .top-build-info { padding: 38px 8px 10px; }
+  .top-build-info > .row { flex-wrap: wrap; }
+  .top-build-info .num { font-size: 17px !important; }
+  .top-build-info .tiny { flex-basis: 100%; }
+  .char-list-view { grid-template-columns: minmax(185px, 0.7fr) minmax(0, 1.3fr); }
+  .char-list-showcase { overflow-x: auto; justify-content: flex-start; }
+  .char-list-image { min-width: 620px; max-width: none; max-height: none; width: 620px; object-fit: contain; align-self: flex-start; }
+}
+
+/* Follow-up from headless screen review. */
+.set-slot-table th.num .numeral { justify-content: flex-end; min-width: 0; padding: 0; border: 0; background: none; }
+.character-source { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.character-source > a, .character-source > span { display: block; }
+.team-pick:not(.compact) { flex-wrap: wrap; }
+.team-pick:not(.compact) .team-members { flex: 1 1 320px; min-width: 0; }
+.team-pick:not(.compact) > .stack { flex: 1 1 140px; min-width: 0; }
+[data-testid='teams-for-result'] .team-pick { flex-direction: column; align-items: stretch; }
+[data-testid='teams-for-result'] .team-pick .team-members, [data-testid='teams-for-result'] .team-pick > .stack { flex: none; }
+
+@media (max-width: 1200px) {
+  [data-testid='page-settings'] > .grid.cols-2 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Teams: compact search controls, full-width results, roster below. */
+.team-results-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  align-items: start;
+  gap: 12px;
+}
+.team-results-list .team-pick:not(.compact) { flex-direction: column; align-items: stretch; }
+.team-results-list .team-pick:not(.compact) .team-members,
+.team-results-list .team-pick:not(.compact) > .stack { flex: none; min-width: 0; }
+.team-results-list .team-pick:not(.compact) .team-members { width: 100%; }
+
+/* Brief page entrance; reduced-motion override above disables it. */
+.main > .page { animation: fade 0.12s ease-out; }
+
+/* The previous / next arrows (.character-navigation) sit on both sides of the portrait in one fixed slot, independent of name/action widths. */
+.character-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.character-navigation { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+.character-navigation > .btn { width: 32px; height: 32px; padding: 6px; }
+.character-page-head > .back-btn { align-self: flex-start; white-space: nowrap; }
+.character-page-head > .btn { flex-shrink: 0; }
+.character-identity { flex: 1; min-width: 0; }
+@media (max-width: 1200px) {
+  .character-page-head { flex-wrap: wrap; }
+  .character-page-head .character-actions { flex-basis: 100%; margin-left: 0; }
+}
+
+/* Short windows (720p): tighter sidebar rows so every page link is reachable without scrolling the list. */
+/* Default-size windows (up to 1000 px tall): slightly tighter rows so the list never needs its own scrollbar and the foot (Always on top, Changelog, Exit) stays on screen. */
+@media (max-height: 1000px) {
+  .sidebar .nav-item { height: 32px; padding-top: 6px; padding-bottom: 6px; }
+  .nav-group { margin: 10px 8px 3px; }
+  .brand { padding-top: 12px; padding-bottom: 8px; }
+  .sidebar-foot { padding: 6px 10px; }
+  .sidebar-foot .nav-item { height: 30px; }
+}
+@media (max-height: 780px) {
+  .sidebar .nav-item { height: 31px; padding-top: 5px; padding-bottom: 5px; }
+  .nav-group { margin: 9px 8px 3px; }
+  .brand { padding-top: 12px; padding-bottom: 8px; }
+}
+
+/* Characters page: filters in labelled rows, and the destructive Reset all builds set apart from the view controls (run 3, 2026-11-22). */
+.char-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.filter-label {
+  width: 52px;
+}
+
+
+.overlay-grade-note {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+/* Relics page (redesign 2026-11-23): framed picture, effect first with a Self/Team side bar, stat mini table, groups by slot. */
+.relic-card {
+  --relic-frame: var(--border-strong);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  min-height: 232px;
+}
+.relic-card.rarity-uncommon { --relic-frame: var(--uncommon); }
+.relic-card.rarity-rare { --relic-frame: var(--rare); }
+.relic-card.rarity-legend { --relic-frame: var(--legendary); }
+.relic-card.rarity-unique { --relic-frame: var(--instinct); }
+.relic-pic {
+  position: relative;
+  flex: none;
+  align-self: center;
+  padding: 3px;
+  border: 2px solid var(--relic-frame);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.relic-pic img {
+  display: block;
+  border-radius: 8px;
+}
+.relic-new {
+  position: absolute;
+  top: -7px;
+  left: -7px;
+  padding: 0 6px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9px;
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--success);
+  color: #06210f;
+}
+.relic-body {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+.relic-chips {
+  gap: 6px;
+  margin-top: 4px;
+}
+.relic-season {
+  font-weight: 700;
+}
+/* The effect text takes the spare height, so the stat table and the footer sit on the same line in every card of a row. */
+.relic-lines {
+  flex: 1;
+}
+/* Long effect text is cut after about five lines so the cards stay one size; "More" opens one card and "Less" closes it again. */
+.relic-lines.clamped {
+  max-height: 7.4em;
+  overflow: hidden;
+}
+.relic-more {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 0 4px;
+  height: auto;
+  font-size: 12px;
+}
+.relic-name {
+  font-size: 15px;
+  line-height: 1.25;
+}
+.relic-lines {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.relic-line {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  line-height: 1.35;
+}
+.relic-bar {
+  flex: none;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--rare);
+}
+.relic-bar.team {
+  background: var(--success);
+}
+.relic-stats {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 4px 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.relic-stat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-right: 2px;
+}
+.relic-stat-col {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+  min-width: 28px;
+}
+.relic-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 8px;
+  /* Two lines of "Suggested for", so the star tables of the cards in a row sit on one line. */
+  min-height: 2.7em;
+}
+.relic-group {
+  margin-top: 14px;
+}
+.relic-group-title {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+.relic-grid {
+  display: grid;
+  gap: 10px;
+  align-items: stretch;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+}
+.relic-filters .tiny {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.heat-cell {
+  background: none;
+  border: 0;
+  padding: 0 4px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.heat-cell:hover {
+  text-decoration: underline;
+  outline: 1px solid var(--accent);
+}
+.relic-strip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  padding: 2px 6px 2px 2px;
+  border-radius: 8px;
+  color: inherit;
+  cursor: pointer;
+}
+.relic-strip-item:hover {
+  background: var(--surface-3);
+}
+.verdict-tab {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 150px;
+  height: auto;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+.verdict-tab-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.verdict-tab-top .badge {
+  font-size: 13px;
+  height: 22px;
+}
+.verdict-bar {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.verdict-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--muted);
+}
+.verdict-bar-fill.bad { background: var(--danger); }
+.verdict-bar-fill.warn { background: var(--warning); }
+.verdict-bar-fill.info { background: var(--info); }
+.verdict-bar-fill.ok { background: var(--success); }
+
+/* D2 (lane B, 2026-11-27): ONE card style for Relics cards, Teams slots, the Dashboard and Inventory panels.
+   Use: <div className="card czn-card [czn-card--link] [is-selected]"> with optional .czn-card-head and .czn-card-foot.
+   Same padding, border, radius, hover and selected look everywhere; the old .card / .card.tight keep working without it. */
+.czn-card,
+.card.czn-card,
+.card.tight.czn-card {
+  --czn-card-pad: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--czn-card-pad);
+  transition: border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+.czn-card--link {
+  cursor: pointer;
+}
+.czn-card--link:hover,
+.czn-card:hover.czn-card--hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+.czn-card--link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.czn-card.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.czn-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+}
+.czn-card-head h2,
+.czn-card-head h3 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 650;
+}
+.czn-card-head .actions {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+.czn-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Footer save indicator: a small spinner while an autosave is pending or running (kept about 0.6 s). */
+.save-spinner { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; border: 2px solid var(--border-strong); border-top-color: var(--accent); animation: save-spin 0.7s linear infinite; vertical-align: -1px; }
+@keyframes save-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .save-spinner { animation-duration: 2s; } }
+
+/* Welcome-back and Ko-fi corner cards (5.0.135): bottom left of the page area, clear of the toasts (bottom right) and the sidebar. */
+.nudge-card {
+  position: fixed;
+  left: calc(228px + 18px);
+  bottom: 40px;
+  z-index: 59;
+  width: min(380px, calc(100vw - 228px - 36px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+}
+.app.collapsed .nudge-card {
+  left: calc(64px + 18px);
+}
+
+/* 5.0.136 comfy round 2: menu rows and hover-reveal controls. Touch screens have no hover, so they keep everything visible. */
+.menu-list { display: flex; flex-direction: column; gap: 2px; }
+.menu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  width: 100%;
+  padding: 7px 10px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: inherit;
+  cursor: pointer;
+}
+.menu-item:hover:not(:disabled), .menu-item:focus-visible { background: var(--accent-soft); }
+.menu-item:disabled { opacity: 0.5; cursor: not-allowed; }
+@media (hover: hover) {
+  .reveal-on-hover { opacity: 0; transition: opacity 0.12s; }
+  tr:hover .reveal-on-hover:not(:disabled), tr:focus-within .reveal-on-hover:not(:disabled),
+  .reveal-host:hover .reveal-on-hover:not(:disabled), .reveal-host:focus-within .reveal-on-hover:not(:disabled) { opacity: 1; }
+  tr:hover .reveal-on-hover:disabled, tr:focus-within .reveal-on-hover:disabled,
+  .reveal-host:hover .reveal-on-hover:disabled, .reveal-host:focus-within .reveal-on-hover:disabled { opacity: 0.45; }
+}
+.p2-raise { color: var(--faint); }
+
+/* 5.0.137: the grade badge of a piece opens "Why this grade". */
+.rank-why-btn {
+  display: inline-flex;
+  align-items: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.rank-why-btn:hover {
+  outline: 1px solid var(--accent);
+}
+.piece-why {
+  display: inline-flex;
+}
+/* 5.0.139: the roll table shares the Details table style (see .bd-table); the numbers sit right-aligned. */
+.roll-worth-table td:not(:first-child) {
+  text-align: right;
+}
+
+/* 5.0.137: Optimizer results grid (sortable, one accent colour that gets stronger for better values) and the pinned selected build. */
+.opt-pinned {
+  position: sticky;
+  top: 0;
+  z-index: 7;
+  margin-bottom: 10px;
+  background: var(--surface);
+  box-shadow: 0 8px 16px -10px rgba(0, 0, 0, 0.55);
+}
+.opt-pinned .opt-pinned-head {
+  cursor: default;
+}
+.opt-pinned-body {
+  max-height: min(46vh, 420px);
+  overflow-y: auto;
+}
+.opt-results-col .opt-compare-bar {
+  position: static;
+}
+.kb-results {
+  min-width: 0;
+}
+.rg-note {
+  margin: 0 0 4px;
+}
+.rg-scroll {
+  min-width: 0;
+  max-width: 100%;
+  max-height: min(60vh, 640px);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.rg-inner {
+  position: relative;
+}
+.rg-head {
+  display: grid;
+  column-gap: 8px;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: 32px;
+  padding: 0 8px;
+  background: var(--surface-3);
+  border-bottom: 1px solid var(--border);
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1.1;
+  color: var(--text-2);
+  white-space: normal;
+}
+.rg-th {
+  padding: 0 6px;
+  overflow: hidden;
+  /* 5.0.137: a heading wraps onto a second line instead of being cut off ("Crit Chance"); the full name is in its tooltip. */
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+.rg-th.sortable {
+  cursor: pointer;
+}
+.rg-th.on {
+  color: var(--text);
+}
+.rg-th-btn {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+.rg-th-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  border-radius: 4px;
+}
+.rg-row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  column-gap: 8px;
+  align-items: center;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.rg-row:hover {
+  background: var(--surface-2);
+}
+.rg-row.kb-on {
+  background: var(--surface-2);
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 0;
+}
+.rg-row.rg-missing {
+  opacity: 0.55;
+}
+.rg-td {
+  padding: 0 6px;
+  height: 24px;
+  line-height: 24px;
+  border-radius: 4px;
+  white-space: nowrap;
+  color: var(--text);
+}
+.rg-best {
+  font-weight: 800;
+}
+/* 5.0.138: every set as icon, name and count on ONE line (never wraps; the cell title has the full list). */
+.rg-sets {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 24px;
+  font-size: 11px;
+}
+.rg-sets .set-badge {
+  gap: 3px;
+  font-size: 11px;
+  max-width: none;
+  vertical-align: middle;
+}
+.rg-sets .set-badge .ellipsis {
+  overflow: visible;
+  text-overflow: clip;
+  max-width: none;
+}
+.rg-sets-sep {
+  white-space: pre;
+}
+.rg-sets .set-badge .sigil,
+.rg-sets .set-badge img.sigil-img {
+  width: 18px;
+  height: 18px;
+}
+.rg-info {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text-2);
+}
+.rg-info:hover {
+  background: var(--surface-3);
+  color: var(--text);
+}
+.rg-info:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+/* 5.0.137 layout round: the results area is a column (pinned build, then a grid that fills what is left); compact pieces; sticky # column. */
+.opt-results-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 0 auto;
+  min-width: 0;
+}
+/* Strip + grid: the sticky strip's containing block ends with the grid, so scrolling on to the Details leaves the strip behind. */
+.opt-results-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.opt-kb {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+}
+/* The grid is as tall as its rows (a short list leaves no empty space) up to about what is left under the pinned build; the Details below it never shrink it: the results column scrolls. */
+.opt-kb > .rg-scroll {
+  flex: none;
+  height: auto;
+  max-height: max(320px, calc(100vh - 400px));
+}
+.opt-pinned {
+  flex: none;
+  margin-bottom: 0;
+}
+.opt-pinned-head {
+  flex-wrap: wrap;
+  padding: 8px 12px;
+}
+.opt-pinned-actions {
+  margin-left: auto;
+  gap: 6px;
+}
+.opt-pinned-body {
+  max-height: none;
+  overflow: visible;
+  padding: 8px 12px 10px;
+  gap: 6px;
+}
+.opt-pinned-body.open {
+  max-height: min(50vh, 460px);
+  overflow-y: auto;
+}
+.opt-pinned-changes > summary {
+  list-style-position: inside;
+}
+.rg-head,
+.rg-row {
+  column-gap: 4px;
+}
+.rg-sticky {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--surface);
+}
+.rg-head .rg-sticky {
+  background: var(--surface-3);
+}
+.rg-row:hover .rg-sticky,
+.rg-row.kb-on .rg-sticky {
+  background: var(--surface-2);
+}
+.rg-td {
+  padding: 0 4px;
+}
+.rg-th {
+  padding: 0 4px;
+}
+/* Compact pieces: one row of six short cards (three per row when the results area is narrow). */
+.slots.compact {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.frag.compact {
+  min-height: 0;
+  padding: 6px 7px 5px;
+  gap: 3px;
+  cursor: default;
+}
+.frag.compact .frag-top {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+.frag.compact .badge.rq {
+  display: none;
+}
+.frag.compact .frag-main {
+  font-size: 12px;
+}
+.frag.compact .frag-subs {
+  font-size: 10.5px;
+  column-gap: 4px;
+  line-height: 1.25;
+}
+@container (max-width: 760px) {
+  .slots.compact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* Narrow layout: the page scrolls, so the pinned build sits below the sticky page tabs and the grid has its own height. */
+@media (max-width: 1099px) {
+  .opt-pinned {
+    top: var(--route-h, 0px);
+  }
+  .opt-kb > .rg-scroll {
+    flex: none;
+    height: auto;
+    max-height: min(70vh, 640px);
+  }
+}
+
+/* 5.0.137: Details of the selected build, below the results grid (one column; two from 1600 px wide). */
+.opt-details {
+  flex: none;
+  min-width: 0;
+  scroll-margin-top: calc(var(--pinned-h, 0px) + 12px);
+}
+.bd {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  container-type: inline-size;
+  container-name: bd;
+}
+.bd-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.bd-title {
+  margin: 4px 0 0;
+  font-size: 15px;
+}
+/* 5.0.139: summary tiles, one tiny note, then the columns. Never 3 + 1: 4 tiles are 4 across when the Details area is wide, else 2 x 2; 3 tiles are 3 across, else one column. */
+.bd-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+.bd-tiles[data-count="3"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+@container bd (min-width: 560px) {
+  .bd-tiles[data-count="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container bd (min-width: 760px) {
+  .bd-tiles[data-count="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.bd-tile {
+  min-width: 0;
+}
+.bd-tile-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.bd-tile-value {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 2px 0;
+  line-height: 1.2;
+}
+.bd-tile-value.muted {
+  font-size: 16px;
+  font-weight: 600;
+}
+.bd-note {
+  margin: -4px 0 0;
+}
+/* Below 1600 px the cards follow each other in reading order; from 1600 px two columns, only when both sides have content (.two). */
+.bd-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.bd-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.bd-card {
+  min-width: 0;
+}
+.bd-card h3 {
+  margin: 0 0 6px;
+}
+/* One table style for Now > this build, the roll table, the bonus sources: width 100%, small uppercase headers, a thin line under every row but the last. */
+.bd-table,
+.roll-worth-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.bd-table th,
+.roll-worth-table th {
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  text-align: right;
+  position: static;
+  background: transparent;
+  border-bottom: 1px solid var(--border);
+}
+.bd-table th:first-child,
+.roll-worth-table th:first-child {
+  text-align: left;
+}
+.bd-table td,
+.roll-worth-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.bd-table tbody tr:last-child td,
+.roll-worth-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.bd-table td.num,
+.roll-worth-table td.num {
+  text-align: right;
+}
+.roll-worth-table .rw-bar-col {
+  width: 72px;
+  padding-left: 0;
+  padding-right: 0;
+}
+.roll-worth-table .rw-bar {
+  width: 72px;
+}
+.roll-worth-table tfoot td {
+  border-top: 1px solid var(--border);
+  border-bottom: 0;
+}
+.roll-worth-crit td {
+  background: var(--accent-soft);
+  font-size: 12px;
+}
+.bd-part {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+}
+.bd-part:last-child {
+  border-bottom: 0;
+}
+.bd-part-label {
+  width: 96px;
+  flex: none;
+}
+.bd-part-sub .bd-part-label {
+  padding-left: 14px;
+  box-sizing: border-box;
+}
+.bd-part-sub .bar > div {
+  opacity: 0.7;
+}
+.bd-part-pct {
+  width: 38px;
+  text-align: right;
+}
+.bd-part-value {
+  width: 70px;
+  text-align: right;
+}
+.bd-source > summary {
+  cursor: pointer;
+  padding: 3px 0;
+}
+.bd-total td {
+  border-top: 1px solid var(--border);
+}
+@media (min-width: 1600px) {
+  .bd-grid.two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+.bd-sources {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 4px 16px;
+  align-items: start;
+}
+/* Below 1100 px the strip also sits under the route row when that row is sticky (--route-h) (after the base .opt-details rule so it wins). */
+@media (max-width: 1099px) {
+  .opt-details {
+    scroll-margin-top: calc(var(--pinned-h, 0px) + var(--route-h, 0px) + 12px);
+  }
+}
+
+/* Update entry: a small dot when a newer version is known; the version in the corner is a button that looks like text. */
+.nav-item.has-dot {
+  position: relative;
+}
+.update-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.app.collapsed .update-dot {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .update-dot {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    margin: 0;
+  }
+}
+.version-link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.version-link:hover {
+  text-decoration: underline;
+}
+.version-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Primary navigation shares the content gutter on every page. */
+.section-nav {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.section-nav > :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 13px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.section-nav > :is(a, button):hover { background: var(--surface-2); color: var(--text); }
+.section-nav > .on { color: var(--text); background: var(--accent-soft); border-bottom-color: var(--accent); font-weight: 600; }
+.section-nav > :focus-visible { outline: 2px solid var(--text); outline-offset: -4px; }
+.settings-section-nav { position: sticky; top: 0; z-index: 5; }
+.settings-section-nav ~ .settings-sec:last-of-type { min-height: calc(100vh - 100px); }
+@media (forced-colors: active) {
+  .section-nav > .on { border-bottom-color: Highlight; }
+}
+
+/* Inventory table set cell (2026-12-03): the name truncates inside its own cell and leaves a gutter before the next column. */
+.inv-set-cell {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  padding-right: 14px;
+}
+.inv-set-cell .set-badge {
+  max-width: 100%;
+  min-width: 0;
+}
+.inv-set-cell .set-badge .ellipsis {
+  min-width: 0;
+}
+/* Wide Game Data stat tables scroll inside their own wrapper, never the page. */
+.tbl-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Next-roll lines window (index.html?overlayLines=1): transparent, click-through, rows at the game's sub-stat line heights. */
+.overlay-lines-window,
+.overlay-lines-window body,
+.overlay-lines-window #root {
+  background: transparent !important;
+  overflow: hidden;
+  margin: 0;
+  display: block;
+  text-align: left;
+}
+.overlay-lines {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  font-size: 10.5vh;
+  line-height: 1;
+}
+.overlay-lines-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+}
+.overlay-lines-pill {
+  padding: 0.18em 0.5em;
+  border-radius: 0.4em;
+  background: rgba(13, 15, 20, 0.78);
+  color: #f2f4f8;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Dashboard notices (sample data, warnings) keep the normal 16px gap above the cards; nothing is added when there are none. */
+.dash-notices:not(:empty) {
+  margin-bottom: 16px;
+}
+/* Worth investing in: the Include unowned switch stays on one line. */
+.worth-card .card-head > span:last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Grade marks stand out more (the owner 2026-12-13): bolder, richer tier colours on dark surfaces, the grade leads and the % supports. */
+.grade-mark {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.grade-mark::before {
+  border-inline-start-width: 3px;
+}
+.grade-mark[data-grade='zero'] { --grade-on-dark: #FFD25E; }
+.grade-mark[data-grade='wtf'] { --grade-on-dark: #E59BFF; }
+.grade-mark[data-grade='sss'] { --grade-on-dark: #FFB547; }
+.grade-mark[data-grade='ss'] { --grade-on-dark: #C79BFF; }
+.grade-mark[data-grade='s'] { --grade-on-dark: #6CCBFF; }
+.grade-mark[data-grade='a'] { --grade-on-dark: #8FE27A; }
+.grade-mark[data-grade='b'] { --grade-on-dark: #5FD9C6; }
+.grade-mark[data-grade='c'] { --grade-on-dark: #A9B6E0; }
+/* Character card: bigger grade, quieter percentage. */
+.top-build-info .grade-mark {
+  font-size: 1.25em !important;
+}
+/* Characters list: grade and % share one dark plate so they read over any portrait. */
+.char-row-rank > * {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: rgba(10, 12, 18, 0.72);
+}
+.char-row-rank .grade-mark {
+  background: none;
+  font-size: 13px !important;
+}
+.char-row-rank .char-row-pct {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-2, var(--text));
+  text-shadow: none;
+}
+:is([data-theme='eye-saver'], [data-theme='high-contrast']) .char-row-rank > * {
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+}
+:is([data-theme='eye-saver'], [data-theme='high-contrast']) .char-row-rank .char-row-pct {
+  background: none;
+  padding: 0;
+}
+.top-build-info .top-build-pct {
+  opacity: 0.85;
+}
+/* Fragment card header (the owner 2026-12-13): one tidy row. The grade sits on the same centre line as the slot name and the
+   Roll quality pill (capital letters only, so no descender space below them), and the slot name shortens instead of the
+   Roll quality pill dropping to a second line. */
+.frag-top {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.frag-top .slot-badge {
+  min-width: 0;
+  overflow: hidden;
+}
+.frag-top .slot-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.frag-top .grade-mark {
+  height: 1.25em;
+  min-height: 0 !important;
+  line-height: 1.25em;
+  padding-top: 0.08em;
+}
+.frag-top .badge.rq {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* Grade colours (the owner 2026-12-13, palette suggested by Gemini): one named hue per tier. Dark and High contrast as given;
+   Eye-saver shades deepened only as far as needed for 4.6:1 on its darkest surface (#D5C5A7). */
+.grade-mark[data-grade='zero'] { --grade-on-dark: #F5D076; }
+.grade-mark[data-grade='wtf'] { --grade-on-dark: #E58CEB; }
+.grade-mark[data-grade='sss'] { --grade-on-dark: #F28585; }
+.grade-mark[data-grade='ss'] { --grade-on-dark: #B39DDB; }
+.grade-mark[data-grade='s'] { --grade-on-dark: #7AB8F5; }
+.grade-mark[data-grade='a'] { --grade-on-dark: #7BD49A; }
+.grade-mark[data-grade='b'] { --grade-on-dark: #6ECBC9; }
+.grade-mark[data-grade='c'] { --grade-on-dark: #9AA8C7; }
+.grade-mark[data-grade='d'] { --grade-on-dark: #E0B475; }
+.grade-mark[data-grade='e'] { --grade-on-dark: #D6927E; }
+.grade-mark[data-grade='f'] { --grade-on-dark: #B89CA3; }
+[data-theme='eye-saver'] .grade-mark[data-grade='zero'] { --grade-on-light: #6B4C00; }
+[data-theme='eye-saver'] .grade-mark[data-grade='wtf'] { --grade-on-light: #882289; }
+[data-theme='eye-saver'] .grade-mark[data-grade='sss'] { --grade-on-light: #982827; }
+[data-theme='eye-saver'] .grade-mark[data-grade='ss'] { --grade-on-light: #5E3591; }
+[data-theme='eye-saver'] .grade-mark[data-grade='s'] { --grade-on-light: #1A528F; }
+[data-theme='eye-saver'] .grade-mark[data-grade='a'] { --grade-on-light: #1A5D33; }
+[data-theme='eye-saver'] .grade-mark[data-grade='b'] { --grade-on-light: #135A5B; }
+[data-theme='eye-saver'] .grade-mark[data-grade='c'] { --grade-on-light: #425271; }
+[data-theme='eye-saver'] .grade-mark[data-grade='d'] { --grade-on-light: #6F4A18; }
+[data-theme='eye-saver'] .grade-mark[data-grade='e'] { --grade-on-light: #813E2D; }
+[data-theme='eye-saver'] .grade-mark[data-grade='f'] { --grade-on-light: #684A51; }
+[data-theme='high-contrast'] .grade-mark[data-grade='zero'] { --grade-on-light: #7A5200; }
+[data-theme='high-contrast'] .grade-mark[data-grade='wtf'] { --grade-on-light: #880E7F; }
+[data-theme='high-contrast'] .grade-mark[data-grade='sss'] { --grade-on-light: #9E1919; }
+[data-theme='high-contrast'] .grade-mark[data-grade='ss'] { --grade-on-light: #4A1D85; }
+[data-theme='high-contrast'] .grade-mark[data-grade='s'] { --grade-on-light: #0D478A; }
+[data-theme='high-contrast'] .grade-mark[data-grade='a'] { --grade-on-light: #0F5C2C; }
+[data-theme='high-contrast'] .grade-mark[data-grade='b'] { --grade-on-light: #085557; }
+[data-theme='high-contrast'] .grade-mark[data-grade='c'] { --grade-on-light: #324263; }
+[data-theme='high-contrast'] .grade-mark[data-grade='d'] { --grade-on-light: #73480C; }
+[data-theme='high-contrast'] .grade-mark[data-grade='e'] { --grade-on-light: #7A321E; }
+[data-theme='high-contrast'] .grade-mark[data-grade='f'] { --grade-on-light: #5E3D45; }
+/* Grade colours (the owner 2026-12-13, palette suggested by Gemini): one named hue per tier. Dark and High contrast as given;
+   Eye-saver shades deepened only as far as needed for 4.6:1 on its darkest surface (#D5C5A7). */
+.grade-mark[data-grade='zero'] { --grade-on-dark: #F5D076; }
+.grade-mark[data-grade='wtf'] { --grade-on-dark: #E58CEB; }
+.grade-mark[data-grade='sss'] { --grade-on-dark: #F28585; }
+.grade-mark[data-grade='ss'] { --grade-on-dark: #B39DDB; }
+.grade-mark[data-grade='s'] { --grade-on-dark: #7AB8F5; }
+.grade-mark[data-grade='a'] { --grade-on-dark: #7BD49A; }
+.grade-mark[data-grade='b'] { --grade-on-dark: #6ECBC9; }
+.grade-mark[data-grade='c'] { --grade-on-dark: #9AA8C7; }
+.grade-mark[data-grade='d'] { --grade-on-dark: #E0B475; }
+.grade-mark[data-grade='e'] { --grade-on-dark: #D6927E; }
+.grade-mark[data-grade='f'] { --grade-on-dark: #B89CA3; }
+[data-theme='eye-saver'] .grade-mark[data-grade='zero'] { --grade-on-light: #6B4C00; }
+[data-theme='eye-saver'] .grade-mark[data-grade='wtf'] { --grade-on-light: #882289; }
+[data-theme='eye-saver'] .grade-mark[data-grade='sss'] { --grade-on-light: #982827; }
+[data-theme='eye-saver'] .grade-mark[data-grade='ss'] { --grade-on-light: #5E3591; }
+[data-theme='eye-saver'] .grade-mark[data-grade='s'] { --grade-on-light: #1A528F; }
+[data-theme='eye-saver'] .grade-mark[data-grade='a'] { --grade-on-light: #1A5D33; }
+[data-theme='eye-saver'] .grade-mark[data-grade='b'] { --grade-on-light: #135A5B; }
+[data-theme='eye-saver'] .grade-mark[data-grade='c'] { --grade-on-light: #425271; }
+[data-theme='eye-saver'] .grade-mark[data-grade='d'] { --grade-on-light: #6F4A18; }
+[data-theme='eye-saver'] .grade-mark[data-grade='e'] { --grade-on-light: #813E2D; }
+[data-theme='eye-saver'] .grade-mark[data-grade='f'] { --grade-on-light: #684A51; }
+[data-theme='high-contrast'] .grade-mark[data-grade='zero'] { --grade-on-light: #7A5200; }
+[data-theme='high-contrast'] .grade-mark[data-grade='wtf'] { --grade-on-light: #880E7F; }
+[data-theme='high-contrast'] .grade-mark[data-grade='sss'] { --grade-on-light: #9E1919; }
+[data-theme='high-contrast'] .grade-mark[data-grade='ss'] { --grade-on-light: #4A1D85; }
+[data-theme='high-contrast'] .grade-mark[data-grade='s'] { --grade-on-light: #0D478A; }
+[data-theme='high-contrast'] .grade-mark[data-grade='a'] { --grade-on-light: #0F5C2C; }
+[data-theme='high-contrast'] .grade-mark[data-grade='b'] { --grade-on-light: #085557; }
+[data-theme='high-contrast'] .grade-mark[data-grade='c'] { --grade-on-light: #324263; }
+[data-theme='high-contrast'] .grade-mark[data-grade='d'] { --grade-on-light: #73480C; }
+[data-theme='high-contrast'] .grade-mark[data-grade='e'] { --grade-on-light: #7A321E; }
+[data-theme='high-contrast'] .grade-mark[data-grade='f'] { --grade-on-light: #5E3D45; }
+/* Characters list: grade beside the name instead of over the portrait (the owner 2026-12-13). Overrides the right-hand column
+   styles (phase1 .char-row-rank, the dark plate above). */
+.char-row-rank.inline {
+  position: static;
+  width: auto;
+  flex-direction: row;
+  align-items: center;
+  margin-left: 8px;
+  opacity: 1;
+}
+.char-row-rank.inline > * {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 6px;
+}
+.char-row-rank.inline .char-row-pct {
+  margin-top: 0;
+  font-size: 12px;
+}
+/* Characters list: the grade takes the partner's spot at the right edge (Grade / Partner toggle), fixed width so every row lines up. */
+.char-row-rank {
+  width: 72px;
+  margin-left: auto;
+  align-items: center;
+}
+.char-row-rank > * {
+  min-width: 64px;
+  align-items: center;
+}
+.char-row-rank[hidden] {
+  display: none;
+}
+/* Relic "How to obtain": the "+N more" world chip is a real button (the owner 2026-12-13). */
+.obtain-more {
+  cursor: pointer;
+  border: 1px dashed var(--border-strong);
+  background: transparent;
+  color: var(--accent-2);
+  font: inherit;
+}
+.obtain-more:hover {
+  border-style: solid;
+}
+/* Fragment cards never grow past their grid column (the one-row header could force a horizontal scrollbar, the owner 2026-12-13). */
+.frag {
+  min-width: 0;
+}
+.frag-top {
+  overflow: hidden;
+}
+.frag-top .badge.rq {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Loose help text straight on a background picture gets the same frosted plate as page titles (the owner 2026-12-13). */
+.has-bg .on-art-note {
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  color: var(--text-2, var(--text));
+}
+/* Every loose paragraph or fold straight on a background picture (not inside a panel, header, menu or dialog) gets the
+   frosted plate, so no page has unreadable text over art (the owner 2026-12-13; generalises .on-art-note). */
+/* Review 2026-12-13: only text directly on the page or one wrapper deep, so nested help text keeps its own look. */
+.has-bg .page > :is(details, p):not(.on-art-note, .empty),
+.has-bg .page > :not(.card, .page-head, .section-head, .tabs, .tbl, .overlay, .drawer) > :is(details, p):not(.on-art-note, .empty) {
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+}
+/* One page edge for every page (the owner 2026-12-13, with the desktop shell): 1600 px, centred, same side padding. Sections inside may be
+   narrower (Suggested relics table 1250 px). Leaves even side space on wide screens (web build: ad rails after 1.0). */
+:root {
+  --page-max: 1600px;
+}
+.page,
+.page.wide,
+.page.page-relics {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-left: 28px;
+  padding-right: 28px;
+}
+@media (min-width: 2400px) {
+  .page.page-relics {
+    max-width: var(--page-max);
+  }
+}
+/* Tables straight on a background picture (Characters > Goals, the owner 2026-12-13) get a solid panel, like every card; any page,
+   any table not already inside a panel. Their section headings get the small frosted plate. */
+.has-bg .page .tbl:not(:is(.card, .overlay, .drawer, [role='dialog']) *) {
+  background: color-mix(in srgb, var(--surface) var(--panel-opacity, 92%), transparent);
+  backdrop-filter: blur(14px) saturate(1.1);
+  border-radius: var(--radius);
+  overflow: clip;
+}
+/* Review 2026-12-13: headings directly on the page or one wrapper deep, plus the Goals section titles. */
+.has-bg .page > :is(h2, h3),
+.has-bg .page > :not(.card, .page-head, .section-head, .tabs, .overlay, .drawer) > :is(h2, h3),
+.has-bg .page .goal-title {
+  display: inline-block;
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+/* Drag polish (the owner 2026-12-13, agreed with the desktop shell): the lifted row is fully opaque on a solid surface, and the drop line sits
+   in the gap between rows instead of across the target row's edge. The rows clip their content (overflow: hidden), so the
+   line is an outer box-shadow, which is not clipped, and it is painted under the lifted row (z-index 10) by itself. */
+.char-row.drop-before::after,
+.char-row.drop-after::after {
+  content: none;
+}
+.char-row.drop-before {
+  box-shadow: 0 -4px 0 -1px var(--accent), 0 -4px 10px -2px var(--accent);
+}
+.char-row.drop-after {
+  box-shadow: 0 4px 0 -1px var(--accent), 0 4px 10px -2px var(--accent);
+}
+.char-row.dragging {
+  opacity: 1;
+  background-color: var(--surface-2);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+/* relicTile.css loads after this file and set its own Relics width (2300 px at 2400+) and padding: the shared edge wins. */
+:root .page.page-relics,
+:root .page.wide,
+:root .page {
+  max-width: var(--page-max);
+  padding-left: 28px;
+  padding-right: 28px;
+}
+/* Relic cards follow the see-through panels and the Panel opacity slider (the owner 2026-12-13). No backdrop blur here: dozens of
+   blurred cards cost frame rate, and a backdrop-filter would re-anchor the fixed Details / Compare overlays inside them.
+   Open overlays stay solid. */
+.glass .rtile-card:not(.rtile-overlay) {
+  background: color-mix(in srgb, var(--surface-2) var(--panel-opacity, 88%), transparent);
+}
+/* Memory Fragment cards follow the see-through panels too (the owner 2026-12-13); same reasons as the relic cards for no blur. */
+.glass .frag:not(.selected) {
+  background: color-mix(in srgb, var(--surface) var(--panel-opacity, 88%), transparent);
+}
+.glass .frag.selected {
+  background: linear-gradient(0deg, var(--accent-soft), var(--accent-soft)), color-mix(in srgb, var(--surface) var(--panel-opacity, 88%), transparent);
+}
+/* Dashboard "Do next" tiles: icons were shrunk by the shared .btn svg size and read as stray marks (the owner 2026-12-13).
+   20 px, in the accent colour, sitting on the title's line. */
+.dash-next-tiles > .btn svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin-top: 1px;
+  color: var(--accent-2);
+}

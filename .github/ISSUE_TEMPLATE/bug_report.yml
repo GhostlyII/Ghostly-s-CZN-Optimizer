@@ -1,0 +1,37 @@
+name: Bug report
+description: Something in the app does not work or shows a wrong number.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please check what you paste for personal details (account ids, names in file paths) before posting. Never attach your data folder, backups, sync snapshots or certificate files.
+  - type: input
+    id: version
+    attributes:
+      label: App version and game data date
+      description: Both are shown at the bottom right of the window, e.g. "v1.0.0" and "Game data 2026.11.12".
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead. For a wrong number, say which character / card / relic, what the app shows and what the game shows.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostic info
+      description: Paste the output of "Copy diagnostic info" (Settings). After a crash, also the report from the CZN-Optimizer-Crash-Reports folder next to the exe.
+      render: text
+  - type: dropdown
+    id: helpers
+    attributes:
+      label: Were optional in-game helpers involved?
+      options:
+        - "No"
+        - Game Reader / Checker
+        - Equip for me / Storage marking
+        - Sync from game

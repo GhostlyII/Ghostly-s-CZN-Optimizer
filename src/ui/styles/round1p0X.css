@@ -1,0 +1,41 @@
+.game-data-search {
+  min-width: 0;
+  margin-block: 4px 14px;
+}
+.game-data-search label > svg {
+  flex: none;
+}
+.game-data-search .kbd-search {
+  width: 100%;
+  min-width: 0;
+}
+
+.frag:not(.compact) {
+  min-height: 202px;
+}
+.frag-owner {
+  display: inline-flex;
+  flex: none;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.frag-owner .avatar {
+  border-radius: 50% !important;
+}
+.frag.compact .frag-top:has(.frag-owner) {
+  flex-wrap: wrap;
+  min-height: 24px;
+}
+.frag.compact .frag-owner {
+  margin-inline-start: auto;
+}
+.char-row-rank .score-help-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+@container (max-width: 420px) {
+  .slots-wrap > .slots.compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

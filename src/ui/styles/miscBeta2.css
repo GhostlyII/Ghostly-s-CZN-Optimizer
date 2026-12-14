@@ -1,0 +1,171 @@
+/* Lane C (beta 2): fragment sub-stat lines, Import history height, profile pictures. */
+
+.sub-line {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+/* Header and rows share one set of grid tracks: Stat | Value | Rolls | remove button. */
+.sub-line-head,
+.sub-line-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 90px 96px 30px;
+  gap: 8px;
+  align-items: center;
+}
+.sub-line-head {
+  font-size: 12px;
+  color: var(--text-2);
+}
+.sub-cell {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.sub-cell-label {
+  display: none;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.sub-line-row .input.num {
+  width: 100% !important;
+  min-width: 0;
+}
+/* Layout round: the "%" wrapper fills the Value cell like the bare box does. */
+.sub-line-row .num-suffix-wrap {
+  width: 100% !important;
+  min-width: 0;
+}
+.sub-rolls {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 720px) {
+  .sub-line-head {
+    display: none;
+  }
+  .sub-line-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 30px;
+  }
+  .sub-line-row > .sub-cell:first-child {
+    grid-column: 1 / -1;
+  }
+  .sub-cell-label {
+    display: block;
+  }
+}
+.sub-line-problem {
+  color: var(--danger);
+  font-size: 12px;
+  padding-left: 2px;
+}
+.select.invalid {
+  border-color: var(--danger);
+}
+
+/* Dashboard "Worth building" */
+.worth-card .worth-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.worth-card .worth-row:hover,
+.worth-card .worth-row:focus-visible {
+  background: rgba(128, 128, 128, 0.12);
+  border-color: rgba(128, 128, 128, 0.3);
+}
+.worth-who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.worth-reason {
+  margin-left: auto;
+  text-align: right;
+}
+
+/* Import page: the history card is as tall as the Advanced card; its table scrolls inside with a sticky header. */
+.import-lower-row {
+  align-items: start;
+}
+.import-history-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 380px;
+  overflow: hidden;
+}
+.import-history-card > * {
+  flex: none;
+}
+.import-history-card .import-history-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+.import-history-card .import-history-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface);
+}
+
+/* Profile pictures */
+/* C3 (5.0.2612): the picture fills the circle with no coloured background; a thin ring in the accent colour. */
+.profile-colour.has-face {
+  overflow: hidden;
+  padding: 0;
+  box-sizing: border-box;
+  background: none;
+  border: 2px solid var(--profile-ring, var(--accent));
+}
+.profile-colour .profile-face {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+.face-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 8px;
+}
+.face-choice {
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: rgba(128, 128, 128, 0.15);
+  cursor: pointer;
+}
+.face-choice img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.face-choice:hover,
+.face-choice:focus-visible,
+.face-choice.on {
+  border-color: var(--accent);
+}
+
+/* Pieces whose values failed the roll check on import */
+.frag-check {
+  color: var(--warn, #d9a441);
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 1px 6px;
+  margin: 4px 0;
+  width: fit-content;
+}

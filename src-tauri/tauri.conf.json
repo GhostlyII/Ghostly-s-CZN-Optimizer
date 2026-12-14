@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Ghostly’s CZN Optimizer",
+  "version": "1.0.0",
+  "identifier": "com.ghostly.czn-optimizer",
+  "build": {
+    "beforeBuildCommand": "node scripts/build-tauri.mjs --renderer",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src ipc: http://ipc.localhost 'self'; font-src 'self' data:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["../build/icon.ico"],
+    "resources": { "../resources/win-helper.ps1": "win-helper.ps1", "../docs/": "docs/", "../node_modules/tesseract.js/LICENSE.md": "licenses/tesseract.js-LICENSE.md", "../node_modules/tesseract.js-core/LICENSE": "licenses/tesseract-core-LICENSE" },
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "nsis": { "installMode": "currentUser" }
+    }
+  }
+}
