@@ -12,14 +12,14 @@ Grade your Memory Fragments, find the best build for every character from what y
 ![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-lightgrey)
 ![Price: free](https://img.shields.io/badge/price-free-brightgreen)
 
-[**Download**](../../releases) · [User guide](docs/USER_GUIDE.md) · [Limitations](docs/LIMITATIONS.md) · [Changelog](docs/CHANGELOG.md) · [Report a bug](../../issues) · [Support on Ko-fi](https://ko-fi.com/O6R62BJC3E)
+[**Download**](../../releases) · [**Use it in your browser**](https://cznoptimizer.github.io) · [User guide](docs/USER_GUIDE.md) · [Limitations](docs/LIMITATIONS.md) · [Changelog](docs/CHANGELOG.md) · [Report a bug](../../issues) · [Support on Ko-fi](https://ko-fi.com/O6R62BJC3E)
 
 ![Dashboard](docs/screenshots/dashboard.png)
 
 </div>
 
 > [!IMPORTANT]
-> **This app is free, and it always will be.** If anyone asked you to pay to download or use it, **you are being scammed**: do not pay, and please report them. The **only official source** is this page: <https://github.com/GhostlyII/Ghostly-s-CZN-Optimizer>. Copies on other sites, videos or Discord servers are not made or checked by me, and may contain anything.
+> **This app is free, and it always will be.** If anyone asked you to pay to download or use it, **you are being scammed**: do not pay, and please report them. The **only official sources** are this page: <https://github.com/GhostlyII/Ghostly-s-CZN-Optimizer>, and the website: <https://cznoptimizer.github.io>. Copies on other sites, videos or Discord servers are not made or checked by me, and may contain anything.
 
 > [!NOTE]
 > **Unofficial fan project.** Not affiliated with, endorsed by or sponsored by Smilegate, the developers or publishers of Chaos Zero Nightmare. *Chaos Zero Nightmare*, its characters, names, artwork and game data are trademarks and/or copyright of their respective owners. Read the [disclaimer](DISCLAIMER.md) before using the optional in-game helpers.
