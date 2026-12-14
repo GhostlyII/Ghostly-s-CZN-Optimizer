@@ -5,6 +5,8 @@
 **A free, fan-made Windows app for Chaos Zero Nightmare players.**
 Grade your Memory Fragments, find the best build for every character from what you actually own, compare relics with your character's own cards, and plan teams.
 
+**No install needed? Use it in your browser: [cznoptimizer.github.io](https://cznoptimizer.github.io)** - same optimizer, your data stays in your browser. The Windows app adds Account Sync, Game Reader and in-game equipping.
+
 [![Latest release](https://img.shields.io/github/v/release/GhostlyII/Ghostly-s-CZN-Optimizer?label=release)](../../releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-lightgrey)
